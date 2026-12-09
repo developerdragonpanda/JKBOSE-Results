@@ -1,1263 +1,1752 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fc">
-<meta name="description" content="JKBOSE Results provides students with examination resources, class-wise result information, educational links and official source references for Jammu and Kashmir.">
-<meta name="robots" content="index,follow">
-<title>JKBOSE Results</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8fd">
+<meta name="description" content="JKBOSE Results student information hub for class information, examination guidance, result resources and useful academic links.">
+<meta name="keywords" content="JKBOSE, JKBOSE Results, Jammu Kashmir Board, Class 10, Class 11, Class 12, results, examination">
+<title>JKBOSE Results | Student Information Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 <style>
+
 :root {
-  --blue:#1763e9;
-  --blue2:#0b48bd;
-  --blue-light:#eaf1ff;
-  --navy:#102344;
-  --text:#263650;
-  --muted:#8491a5;
-  --line:#e9edf4;
-  --bg:#f5f7fc;
-  --white:#fff;
-  --green:#139b70;
-  --orange:#e99835;
-  --shadow:0 8px 28px rgba(25,48,88,.055);
-  --bottom:calc(70px + env(safe-area-inset-bottom));
+  --navy: #091d40;
+  --navy-2: #102c5b;
+  --blue: #1769dc;
+  --blue-2: #3185f5;
+  --blue-soft: #eaf2ff;
+  --cyan: #1eb7d5;
+  --green: #159b72;
+  --green-soft: #e8f8f1;
+  --purple: #7658c9;
+  --purple-soft: #f1edff;
+  --amber: #b87914;
+  --amber-soft: #fff5df;
+  --red: #c44855;
+  --ink: #17243d;
+  --muted: #64738c;
+  --quiet: #8794a9;
+  --line: #e5ebf4;
+  --surface: #ffffff;
+  --surface-2: #f7f9fd;
+  --surface-3: #eff3f9;
+  --shadow-1: 0 3px 12px rgba(22, 48, 88, .05);
+  --shadow-2: 0 12px 32px rgba(22, 48, 88, .09);
+  --shadow-3: 0 24px 65px rgba(22, 48, 88, .14);
+  --r-xs: 9px;
+  --r-sm: 13px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --max: 1160px;
+  --ease: cubic-bezier(.2, .75, .25, 1);
 }
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:"DM Sans",sans-serif;
-  -webkit-font-smoothing:antialiased;
-  overscroll-behavior-y:contain;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-button,input{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{
-  outline:3px solid #7eafff;
-  outline-offset:3px;
+body.dialog-open { overflow: hidden; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.app { min-height: 100vh; overflow: clip; }
+.container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+.topline {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 15px;
+  color: #d9e8ff;
+  background: var(--navy);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-align: center;
 }
-.app{
-  width:100%;
-  max-width:650px;
-  min-height:100vh;
-  margin:auto;
-  background:var(--bg);
-  position:relative;
-  padding-bottom:var(--bottom);
-  overflow:hidden;
+.topline i { margin-right: 8px; color: #81d9ef; }
+.header {
+  position: relative;
+  z-index: 20;
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
 }
-
-/* App header */
-.app-header{
-  height:66px;
-  padding:0 19px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:rgba(255,255,255,.94);
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:30;
-  backdrop-filter:blur(18px);
+.header-row {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
+.brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(145deg, var(--blue), var(--blue-2));
+  box-shadow: 0 8px 20px rgba(23,105,220,.22);
+  font-size: 17px;
 }
-.brand-logo{
-  width:41px;height:41px;
-  border-radius:14px;
-  background:linear-gradient(145deg,#3182ff,#0750d1);
-  color:white;
-  display:grid;
-  place-items:center;
-  font-size:18px;
-  box-shadow:0 5px 13px #1763e92d;
+.brand-text { display: grid; line-height: 1.2; }
+.brand-title {
+  color: var(--navy);
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.045em;
 }
-.brand-title{
-  font-family:Manrope,sans-serif;
-  font-weight:800;
-  font-size:16px;
-  letter-spacing:-.5px;
-  color:var(--navy);
+.brand-subtitle {
+  margin-top: 4px;
+  color: var(--quiet);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
-.brand-sub{
-  color:var(--muted);
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:1px;
-  margin-top:3px;
+.nav { display: flex; align-items: center; gap: 3px; }
+.nav button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 11px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 800;
+  transition: .2s ease;
 }
-.header-actions{display:flex;gap:9px}
-.icon-btn{
-  border:1px solid var(--line);
-  width:39px;height:39px;
-  background:#fff;
-  color:#53647d;
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  font-size:15px;
+.nav button:hover, .nav button.active { color: var(--blue); background: #f0f6ff; }
+.header-tools { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  background: white;
+  transition: .2s ease;
 }
-.icon-btn:active{transform:scale(.94)}
-
-/* Screens */
-.screen{display:none;animation:screenIn .24s ease}
-.screen.active{display:block}
-@keyframes screenIn{
-  from{opacity:.5;transform:translateY(5px)}
-  to{opacity:1;transform:translateY(0)}
+.icon-btn:hover { color: var(--blue); border-color: #c8dcfa; background: #f5f9ff; }
+.menu-btn { display: none; }
+.mobile-menu {
+  display: none;
+  padding: 8px 0 16px;
+  border-top: 1px solid var(--line);
 }
-.content{padding:19px 17px 28px}
-.section-label{
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:1.5px;
-  color:var(--blue);
-  font-weight:800;
+.mobile-menu.open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.mobile-menu button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--muted);
+  background: var(--surface-2);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 800;
 }
-.section-title{
-  font-family:Manrope,sans-serif;
-  color:var(--navy);
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:-.7px;
-  margin:5px 0 0;
-}
-.section-desc{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-  margin:7px 0 0;
-}
-.section-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:25px 0 13px;
-}
-.section-row h2{
-  margin:0;
-  font-family:Manrope,sans-serif;
-  font-size:16px;
-  color:var(--navy);
-  letter-spacing:-.4px;
-}
-.small-link{
-  color:var(--blue);
-  font-size:11px;
-  font-weight:800;
-  border:0;
-  background:transparent;
-}
-
-/* Home greeting */
-.greeting{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:17px;
-}
-.greeting h1{
-  font-family:Manrope,sans-serif;
-  font-size:24px;
-  line-height:1.25;
-  letter-spacing:-1px;
-  margin:4px 0;
-  color:var(--navy);
-}
-.greeting p{margin:0;color:var(--muted);font-size:11px}
-.date-pill{
-  background:white;
-  border:1px solid var(--line);
-  padding:9px 11px;
-  border-radius:12px;
-  font-size:10px;
-  font-weight:700;
-  color:#61718a;
-  white-space:nowrap;
-}
-
-/* Hero */
-.hero{
-  padding:23px 21px;
-  border-radius:23px;
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 64px 0 54px;
   background:
-    radial-gradient(circle at 95% 5%,#ffffff27,transparent 32%),
-    linear-gradient(130deg,#0b337c,#1261df 72%,#3989ff);
-  color:white;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 12px 28px #1459c32b;
+    radial-gradient(circle at 86% 12%, rgba(49,133,245,.16), transparent 28%),
+    radial-gradient(circle at 9% 90%, rgba(30,183,213,.10), transparent 25%),
+    linear-gradient(135deg, #f9fbff, #edf4ff 58%, #f8fbff);
 }
-.hero:after{
-  content:"";
-  position:absolute;
-  width:190px;height:190px;
-  border:1px solid #ffffff1c;
-  border-radius:50%;
-  right:-65px;bottom:-115px;
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 390px;
+  height: 390px;
+  top: -220px;
+  right: -100px;
+  border: 1px solid rgba(49,133,245,.15);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(49,133,245,.025), 0 0 0 68px rgba(49,133,245,.02);
 }
-.hero-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 45px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid #dce8fa;
+  border-radius: 999px;
+  color: var(--blue);
+  background: rgba(255,255,255,.8);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
-.hero-tag{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1px;
-  color:#e4efff;
-  background:#ffffff19;
-  border:1px solid #ffffff27;
-  padding:7px 10px;
-  border-radius:30px;
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.hero h1 {
+  max-width: 680px;
+  margin: 20px 0 15px;
+  color: var(--navy);
+  font-family: Manrope, sans-serif;
+  font-size: clamp(39px, 5.2vw, 65px);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: 1.08;
 }
-.hero-tag i{font-size:8px;color:#67efbd}
-.hero-art{
-  width:43px;height:43px;
-  background:#ffffff1d;
-  border:1px solid #ffffff27;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-size:19px;
+.hero h1 span { color: var(--blue); }
+.hero-copy > p { max-width: 590px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.85; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.btn {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: transform .2s var(--ease), box-shadow .2s ease, background .2s ease;
 }
-.hero h2{
-  font-family:Manrope,sans-serif;
-  font-size:25px;
-  line-height:1.25;
-  letter-spacing:-1px;
-  margin:18px 0 8px;
-  max-width:360px;
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { color: white; background: linear-gradient(135deg, var(--blue), var(--blue-2)); box-shadow: 0 9px 22px rgba(23,105,220,.2); }
+.btn-primary:hover { box-shadow: 0 13px 28px rgba(23,105,220,.27); }
+.btn-light { color: var(--navy-2); background: white; border-color: #dce6f4; }
+.btn-light:hover { background: #f4f8ff; border-color: #c6d9f5; }
+.hero-note { display: flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--quiet); font-size: 10px; font-weight: 700; }
+.hero-note i { color: var(--green); }
+.hero-art { position: relative; min-height: 350px; display: grid; place-items: center; }
+.orbit {
+  position: absolute;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  border: 1px dashed rgba(49,133,245,.25);
+  border-radius: 50%;
+  animation: spin 50s linear infinite;
 }
-.hero h2 span{color:#a9d1ff}
-.hero p{
-  font-size:11px;
-  line-height:1.8;
-  color:#dceaff;
-  max-width:390px;
-  margin:0;
+.orbit::before, .orbit::after { position: absolute; content: ""; border-radius: 50%; background: white; box-shadow: var(--shadow-2); }
+.orbit::before { width: 12px; height: 12px; top: 13%; left: 16%; }
+.orbit::after { width: 9px; height: 9px; right: 8%; bottom: 24%; background: var(--cyan); }
+.dashboard {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 345px);
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 25px;
+  background: rgba(255,255,255,.94);
+  box-shadow: var(--shadow-3);
+  transform: rotate(1.5deg);
+  backdrop-filter: blur(18px);
 }
-.hero-buttons{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:18px;
+.dashboard-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 19px; }
+.dashboard-label { color: var(--quiet); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.dashboard-chip { padding: 5px 8px; border-radius: 8px; color: var(--green); background: var(--green-soft); font-size: 9px; font-weight: 800; }
+.dashboard h2 { margin: 0; color: var(--navy); font-family: Manrope,sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
+.dashboard > p { margin: 4px 0 17px; color: var(--quiet); font-size: 10px; }
+.dash-row { display: flex; align-items: center; gap: 12px; padding: 12px; margin-top: 8px; border: 1px solid #edf1f7; border-radius: 13px; background: #fcfdff; }
+.dash-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 11px; color: var(--blue); background: var(--blue-soft); }
+.dash-row:nth-of-type(2) .dash-icon { color: var(--purple); background: var(--purple-soft); }
+.dash-row:nth-of-type(3) .dash-icon { color: var(--green); background: var(--green-soft); }
+.dash-row strong { display: block; font-size: 11px; font-weight: 800; }
+.dash-row small { display: block; margin-top: 2px; color: var(--quiet); font-size: 9px; }
+.bubble {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid white;
+  border-radius: 13px;
+  color: var(--navy-2);
+  background: white;
+  box-shadow: var(--shadow-2);
+  font-size: 9px;
+  font-weight: 800;
+  animation: bob 5s ease-in-out infinite;
 }
-.primary-white,.outline-white{
-  min-height:40px;
-  padding:0 14px;
-  border-radius:11px;
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  font-size:11px;
-  font-weight:800;
+.bubble i { color: var(--blue); font-size: 13px; }
+.bubble-a { top: 13%; right: -1%; }
+.bubble-b { bottom: 12%; left: -2%; animation-delay: -2.4s; }
+.search-wrap { position: relative; z-index: 4; margin-top: -1px; }
+.search-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: white;
+  box-shadow: var(--shadow-2);
 }
-.primary-white{background:white;color:#124db6}
-.outline-white{color:white;border:1px solid #ffffff59;background:#ffffff10}
-.primary-white:active,.outline-white:active{transform:scale(.97)}
+.search-field { display: flex; align-items: center; gap: 11px; padding: 0 12px; }
+.search-field i { color: var(--blue-2); }
+.search-field input { width: 100%; min-width: 0; height: 42px; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; }
+.search-field input::placeholder { color: #a1adbf; }
+.section { padding: 72px 0; }
+.section-white { background: white; }
+.section-soft { background: var(--surface-2); }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 27px; }
+.kicker { display: block; margin-bottom: 8px; color: var(--blue); font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.section-title { margin: 0; color: var(--navy); font-family: Manrope,sans-serif; font-size: clamp(25px,3vw,35px); font-weight: 800; letter-spacing: -.055em; line-height: 1.2; }
+.section-desc { max-width: 570px; margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+.text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.text-link:hover { color: var(--navy-2); }
+.stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; margin-top: 29px; }
+.stat {
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: white;
+  box-shadow: var(--shadow-1);
+}
+.stat i { width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: 12px; border-radius: 11px; color: var(--blue); background: var(--blue-soft); }
+.stat strong { display: block; color: var(--navy); font-family: Manrope,sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -.04em; }
+.stat span { display: block; margin-top: 3px; color: var(--quiet); font-size: 10px; font-weight: 700; }
+.cards-3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.feature-card {
+  position: relative;
+  min-height: 190px;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: white;
+  box-shadow: var(--shadow-1);
+  transition: transform .25s var(--ease), box-shadow .25s ease, border-color .25s ease;
+}
+.feature-card:hover { transform: translateY(-4px); border-color: #cbdcf5; box-shadow: var(--shadow-2); }
+.feature-card::after { position: absolute; content: ""; width: 110px; height: 110px; right: -48px; bottom: -55px; border-radius: 50%; background: rgba(49,133,245,.055); }
+.feature-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 15px; border-radius: 13px; color: var(--blue); background: var(--blue-soft); font-size: 16px; }
+.feature-card:nth-child(2) .feature-icon { color: var(--green); background: var(--green-soft); }
+.feature-card:nth-child(3) .feature-icon { color: var(--purple); background: var(--purple-soft); }
+.feature-card:nth-child(4) .feature-icon { color: var(--amber); background: var(--amber-soft); }
+.feature-card:nth-child(5) .feature-icon { color: #d45e85; background: #fff0f5; }
+.feature-card:nth-child(6) .feature-icon { color: #168eaa; background: #e6f8fc; }
+.feature-card h3 { margin: 0 0 6px; color: var(--navy); font-family: Manrope,sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -.03em; }
+.feature-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.card-arrow { position: absolute; right: 20px; bottom: 18px; color: #a0aec0; transition: .2s ease; }
+.feature-card:hover .card-arrow { color: var(--blue); transform: translateX(4px); }
+.class-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.class-card { padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow-1); transition: .25s var(--ease); }
+.class-card:hover { transform: translateY(-4px); border-color: #cbdcf5; box-shadow: var(--shadow-2); }
+.class-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 19px; }
+.class-number { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; color: var(--blue); background: var(--blue-soft); font-family: Manrope,sans-serif; font-size: 18px; font-weight: 800; }
+.class-card:nth-child(2) .class-number { color: var(--purple); background: var(--purple-soft); }
+.class-card:nth-child(3) .class-number { color: var(--green); background: var(--green-soft); }
+.tag { padding: 5px 8px; border-radius: 7px; color: var(--quiet); background: var(--surface-3); font-size: 8px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.class-card h3 { margin: 0 0 6px; color: var(--navy); font-family: Manrope,sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.04em; }
+.class-card p { min-height: 59px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.class-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 15px; margin-top: 16px; border-top: 1px solid var(--line); }
+.class-footer span { color: var(--quiet); font-size: 9px; font-weight: 700; }
+.arrow-btn { width: 33px; height: 33px; display: grid; place-items: center; border: 0; border-radius: 10px; color: var(--blue); background: #f0f6ff; }
+.two-col { display: grid; grid-template-columns: 1.2fr .8fr; gap: 17px; }
+.panel { padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: white; box-shadow: var(--shadow-1); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
+.panel-head h3 { margin: 0; color: var(--navy); font-family: Manrope,sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -.03em; }
+.panel-head small { color: var(--quiet); font-size: 9px; font-weight: 700; }
+.update-list { display: grid; gap: 9px; }
+.update {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #edf1f7;
+  border-radius: 13px;
+  background: #fcfdff;
+}
+.update-badge { min-width: 43px; padding: 7px 4px; border-radius: 9px; color: var(--blue); background: #f0f6ff; text-align: center; font-size: 8px; font-weight: 800; }
+.update-badge strong { display: block; font-size: 14px; line-height: 1.2; }
+.update-copy { flex: 1; min-width: 0; }
+.update-copy strong { display: block; color: var(--ink); font-size: 11px; font-weight: 800; }
+.update-copy span { display: block; margin-top: 3px; color: var(--quiet); font-size: 9px; line-height: 1.65; }
+.update > i { margin-top: 3px; color: #9aa8bc; font-size: 10px; }
+.notice-panel { padding: 23px; border: 0; border-radius: 19px; color: white; background: linear-gradient(145deg,var(--navy),#174b91); }
+.notice-panel .panel-head h3 { color: white; }
+.notice-panel .panel-head small { color: #bdcde4; }
+.notice-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 15px; border: 1px solid rgba(255,255,255,.17); border-radius: 13px; color: #9de2f2; background: rgba(255,255,255,.09); }
+.notice-panel h4 { margin: 0 0 8px; font-family: Manrope,sans-serif; font-size: 19px; font-weight: 800; line-height: 1.3; }
+.notice-panel p { margin: 0; color: #cfdbec; font-size: 11px; line-height: 1.8; }
+.notice-panel .btn { margin-top: 18px; color: var(--navy); background: white; }
+.exam-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+.exam-card { display: flex; gap: 13px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: white; transition: .2s ease; }
+.exam-card:hover { border-color: #cbdcf5; box-shadow: var(--shadow-1); }
+.exam-icon { width: 41px; height: 41px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 12px; color: var(--blue); background: var(--blue-soft); }
+.exam-card h3 { margin: 0 0 5px; color: var(--navy); font-size: 12px; font-weight: 800; }
+.exam-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.exam-card a { display: inline-flex; gap: 6px; margin-top: 9px; color: var(--blue); font-size: 9px; font-weight: 800; }
+.guidance-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.guidance-card { padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+.guidance-card > i { margin-bottom: 13px; color: var(--blue); font-size: 18px; }
+.guidance-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 12px; font-weight: 800; }
+.guidance-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+.service {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.service i { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 10px; color: var(--blue); background: #f0f6ff; }
+.service strong { display: block; font-size: 11px; font-weight: 800; }
+.service span { display: block; margin-top: 3px; color: var(--quiet); font-size: 9px; line-height: 1.7; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.filter {
+  min-height: 33px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: white;
+  font-size: 9px;
+  font-weight: 800;
+}
+.filter.active, .filter:hover { border-color: #c8dcfa; color: var(--blue); background: #f0f6ff; }
+.resource-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.resource {
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  box-shadow: var(--shadow-1);
+  transition: .2s ease;
+}
+.resource:hover { transform: translateY(-3px); border-color: #cbdcf5; box-shadow: var(--shadow-2); }
+.resource-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+.resource-top i { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; color: var(--blue); background: var(--blue-soft); }
+.resource-type { color: var(--quiet); font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.resource h3 { margin: 0 0 5px; color: var(--navy); font-size: 12px; font-weight: 800; }
+.resource p { flex: 1; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.75; }
+.resource-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.resource-open { color: var(--blue); font-size: 9px; font-weight: 800; }
+.save-btn { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: #9aa8bc; background: white; }
+.save-btn.saved { border-color: #c8dcfa; color: var(--blue); background: #f0f6ff; }
+.empty { grid-column: 1/-1; padding: 28px 16px; border: 1px dashed #cbd6e7; border-radius: 15px; color: var(--quiet); text-align: center; font-size: 11px; }
+.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 17px; align-items: stretch; }
+.contact-intro {
+  padding: 27px;
+  border-radius: 21px;
+  color: white;
+  background: radial-gradient(circle at 90% 8%,rgba(63,157,255,.3),transparent 34%),linear-gradient(145deg,var(--navy),#174b91);
+}
+.contact-intro .kicker { color: #91dff0; }
+.contact-intro h3 { margin: 0 0 10px; font-family: Manrope,sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -.05em; line-height: 1.2; }
+.contact-intro > p { margin: 0; color: #cbd9ed; font-size: 11px; line-height: 1.85; }
+.contact-details { display: grid; gap: 10px; margin-top: 22px; }
+.contact-detail { display: flex; align-items: flex-start; gap: 11px; padding: 12px; border: 1px solid rgba(255,255,255,.13); border-radius: 12px; background: rgba(255,255,255,.07); }
+.contact-detail i { width: 31px; height: 31px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 9px; color: #9be2f1; background: rgba(255,255,255,.12); }
+.contact-detail strong { display: block; color: white; font-size: 10px; font-weight: 800; }
+.contact-detail span { display: block; margin-top: 3px; color: #c4d4e9; font-size: 9px; line-height: 1.6; }
+.contact-content { padding: 26px; border: 1px solid var(--line); border-radius: 21px; background: white; box-shadow: var(--shadow-1); }
+.contact-content h3 { margin: 0 0 7px; color: var(--navy); font-family: Manrope,sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.04em; }
+.contact-content > p { margin: 0 0 17px; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.contact-topics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 16px; }
+.topic { padding: 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); }
+.topic i { display: block; margin-bottom: 6px; color: var(--blue); font-size: 12px; }
+.topic strong { display: block; font-size: 9px; font-weight: 800; }
+.topic span { display: block; margin-top: 3px; color: var(--quiet); font-size: 8px; line-height: 1.55; }
+.contact-note { padding: 13px; border-radius: 11px; color: #536c91; background: #f0f6ff; font-size: 9px; line-height: 1.8; }
+.contact-note strong { color: var(--navy-2); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.saved-panel { padding: 21px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+.saved-list { display: grid; gap: 8px; }
+.saved-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px; border: 1px solid #edf1f7; border-radius: 11px; }
+.saved-row strong { display: block; font-size: 10px; }
+.saved-row span { display: block; color: var(--quiet); font-size: 8px; overflow-wrap: anywhere; }
+.saved-row-actions { display: flex; align-items: center; gap: 10px; }
+.saved-row a { color: var(--blue); font-size: 9px; font-weight: 800; }
+.saved-row button { border: 0; color: var(--red); background: transparent; font-size: 9px; font-weight: 800; }
+.footer { padding: 50px 0 90px; color: #dce7f8; background: var(--navy); }
+.footer-grid { display: grid; grid-template-columns: 1.3fr .7fr .8fr; gap: 38px; }
+.footer .brand-title { color: white; }
+.footer .brand-subtitle { color: #8fa6c8; }
+.footer-brand p { max-width: 370px; margin: 17px 0 0; color: #9eb1ce; font-size: 10px; line-height: 1.9; }
+.footer-col h4 { margin: 0 0 13px; color: white; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.footer-links { display: grid; gap: 8px; }
+.footer-links a { width: fit-content; color: #a8bad4; font-size: 10px; transition: color .2s ease; }
+.footer-links a:hover { color: white; }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 21px; margin-top: 34px; border-top: 1px solid rgba(255,255,255,.12); color: #8197b7; font-size: 9px; }
+.footer-bottom a { color: #c8d8ed; }
+.bottom-nav { display: none; }
+.dialog-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5,17,39,.58);
+  backdrop-filter: blur(8px);
+}
+.dialog-backdrop.open { display: flex; animation: fade .18s ease; }
+.dialog {
+  width: min(100%,600px);
+  max-height: min(86vh,740px);
+  overflow: auto;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 22px;
+  background: white;
+  box-shadow: var(--shadow-3);
+  animation: rise .22s var(--ease);
+}
+.dialog-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 21px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.95); backdrop-filter: blur(12px); }
+.dialog-head h2 { margin: 0; color: var(--navy); font-family: Manrope,sans-serif; font-size: 18px; font-weight: 800; }
+.dialog-body { padding: 21px; }
+.dialog-body h3 { margin: 19px 0 6px; color: var(--navy-2); font-size: 12px; font-weight: 800; }
+.dialog-body h3:first-child { margin-top: 0; }
+.dialog-body p, .dialog-body li { color: var(--muted); font-size: 11px; line-height: 1.85; }
+.dialog-body ul { padding-left: 18px; }
+.dialog-link { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--blue); font-size: 10px; font-weight: 800; }
+.toast {
+  position: fixed;
+  z-index: 150;
+  right: 20px;
+  bottom: 20px;
+  max-width: min(350px,calc(100% - 40px));
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;
+  color: white;
+  background: var(--navy);
+  box-shadow: var(--shadow-3);
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: .22s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.back-top {
+  position: fixed;
+  z-index: 30;
+  right: 20px;
+  bottom: 20px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: var(--blue);
+  box-shadow: 0 8px 20px rgba(23,105,220,.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: .2s ease;
+}
+.back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 1020px) {
+  .nav button { padding-inline: 8px; font-size: 10px; }
+  .hero-grid { gap: 25px; }
+}
+@media (max-width: 840px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-grid; }
+  .hero-grid { grid-template-columns: 1fr .82fr; gap: 18px; }
+  .hero-art { min-height: 300px; }
+  .dashboard { padding: 18px; }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cards-3, .class-grid, .resource-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .guidance-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1/-1; }
+}
+@media (max-width: 620px) {
+  .container { width: min(100% - 32px,var(--max)); }
+  .topline { min-height: 29px; font-size: 8px; }
+  .header-row { min-height: 61px; }
+  .brand-icon { width: 37px; height: 37px; border-radius: 12px; font-size: 15px; }
+  .brand-title { font-size: 14px; }
+  .brand-subtitle { font-size: 8px; }
+  .icon-btn { width: 36px; height: 36px; }
+  .hero { padding: 38px 0 34px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero h1 { margin-top: 15px; font-size: clamp(35px,10vw,47px); }
+  .hero-copy > p { font-size: 12px; }
+  .hero-actions { gap: 8px; margin-top: 19px; }
+  .btn { min-height: 42px; padding-inline: 12px; font-size: 10px; }
+  .hero-note { font-size: 9px; }
+  .hero-art { min-height: 275px; }
+  .orbit { width: 280px; }
+  .dashboard { width: min(100%,315px); }
+  .bubble { padding: 8px 10px; font-size: 8px; }
+  .bubble-a { top: 4%; right: 0; }
+  .bubble-b { bottom: 3%; left: 0; }
+  .search-box { grid-template-columns: 1fr; gap: 6px; padding: 9px; }
+  .search-box .btn { width: 100%; }
+  .search-field { padding-inline: 8px; }
+  .section { padding: 53px 0; }
+  .section-head { display: block; margin-bottom: 20px; }
+  .section-head > .text-link { margin-top: 12px; }
+  .section-title { font-size: 26px; }
+  .section-desc { font-size: 10px; }
+  .stats { gap: 8px; margin-top: 21px; }
+  .stat { padding: 14px; }
+  .stat i { width: 32px; height: 32px; margin-bottom: 8px; }
+  .stat strong { font-size: 18px; }
+  .stat span { font-size: 8px; }
+  .cards-3, .class-grid, .resource-grid, .guidance-grid { grid-template-columns: 1fr; gap: 10px; }
+  .feature-card { min-height: 160px; padding: 18px; }
+  .feature-icon { width: 39px; height: 39px; margin-bottom: 12px; }
+  .class-card { padding: 19px; }
+  .class-card p { min-height: 0; }
+  .two-col { grid-template-columns: 1fr; }
+  .panel, .notice-panel { padding: 17px; }
+  .exam-grid, .service-grid { grid-template-columns: 1fr; }
+  .exam-card { padding: 15px; }
+  .toolbar { align-items: flex-start; }
+  .filters { width: 100%; }
+  .filter { flex: 1 1 auto; }
+  .resource { min-height: 160px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 11px; }
+  .contact-intro, .contact-content { padding: 20px; border-radius: 18px; }
+  .contact-intro h3 { font-size: 23px; }
+  .contact-topics { gap: 7px; }
+  .topic { padding: 9px; }
+  .footer { padding: 40px 0 105px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px 15px; }
+  .footer-brand { grid-column: 1/-1; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 25px; }
+  .bottom-nav {
+    position: fixed;
+    z-index: 40;
+    right: 9px;
+    bottom: max(9px,env(safe-area-inset-bottom));
+    left: 9px;
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 3px;
+    padding: 6px;
+    border: 1px solid rgba(222,230,242,.9);
+    border-radius: 17px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 10px 32px rgba(20,42,78,.15);
+    backdrop-filter: blur(18px);
+  }
+  .bottom-nav button { display: grid; justify-items: center; gap: 3px; min-width: 0; padding: 7px 2px; border: 0; border-radius: 11px; color: #8794a9; background: transparent; font-size: 7px; font-weight: 800; }
+  .bottom-nav button i { font-size: 14px; }
+  .bottom-nav button.active { color: var(--blue); background: #f0f6ff; }
+  .back-top { right: 14px; bottom: 82px; width: 37px; height: 37px; }
+  .toast { right: 13px; bottom: 82px; max-width: calc(100% - 26px); }
+  .dialog-backdrop { align-items: flex-end; padding: 7px; }
+  .dialog { max-height: 88vh; border-radius: 21px 21px 15px 15px; }
+  .dialog-head { padding: 16px; }
+  .dialog-body { padding: 17px; }
+}
+@media (max-width: 370px) {
+  .hero-actions .btn { flex: 1 1 auto; }
+  .contact-topics { grid-template-columns: 1fr; }
+  .bottom-nav button { font-size: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
 
-/* Search */
-.search-box{
-  margin-top:17px;
-  padding:14px;
-  border-radius:17px;
-  background:white;
-  border:1px solid var(--line);
-  box-shadow:var(--shadow);
+/* Additional interaction, accessibility and print refinements */
+:focus-visible {
+  outline: 3px solid rgba(49, 133, 245, .55);
+  outline-offset: 3px;
 }
-.search-title{
-  font-size:12px;
-  font-weight:800;
-  color:var(--navy);
-  margin:0 0 10px;
+.nav button:focus-visible,
+.filter:focus-visible,
+.icon-btn:focus-visible,
+.btn:focus-visible {
+  outline-offset: 4px;
 }
-.search-control{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  background:#f6f8fc;
-  border:1px solid #edf0f5;
-  height:45px;
-  padding:0 12px;
-  border-radius:12px;
+.resource[hidden] {
+  display: none !important;
 }
-.search-control i{color:#8492a8;font-size:13px}
-.search-control input{
-  border:0;outline:0;background:transparent;
-  width:100%;min-width:0;
-  font-size:12px;color:var(--text);
+.update:hover {
+  border-color: #cbdcf5;
+  background: #f8fbff;
 }
-.search-control input::placeholder{color:#a0aabc}
-.search-control button{
-  border:0;background:var(--blue);
-  color:white;width:31px;height:31px;
-  border-radius:9px;flex-shrink:0;
+.contact-detail:hover {
+  background: rgba(255, 255, 255, .11);
 }
-
-/* Class tiles */
-.class-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
+.topic:hover {
+  border-color: #cbdcf5;
+  background: #f8fbff;
 }
-.class-card{
-  min-width:0;
-  border:1px solid var(--line);
-  background:white;
-  padding:14px 11px;
-  border-radius:17px;
-  text-align:left;
-  transition:.2s;
-  box-shadow:0 4px 14px #172d5006;
+.saved-row:hover {
+  border-color: #d5e2f4;
 }
-.class-card:active{transform:scale(.97)}
-.class-icon{
-  width:38px;height:38px;
-  display:grid;place-items:center;
-  border-radius:12px;
-  font-size:16px;
-  margin-bottom:12px;
+.dialog-link:hover {
+  background: #f4f8ff;
 }
-.c-blue{background:#eaf1ff;color:#1763e9}
-.c-green{background:#e5f7ef;color:#0b9c6d}
-.c-orange{background:#fff2e2;color:#d9821d}
-.class-card strong{
-  display:block;
-  font-family:Manrope,sans-serif;
-  font-size:14px;
-  color:var(--navy);
-  letter-spacing:-.3px;
+.footer-links a:focus-visible {
+  color: white;
 }
-.class-card small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  margin-top:5px;
-  line-height:1.5;
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
 }
-.card-arrow{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:var(--blue);
-  font-size:10px;
-  font-weight:800;
-  margin-top:13px;
+.search-field input:focus-visible {
+  outline: 0;
+}
+@media (hover: none) {
+  .feature-card:hover,
+  .class-card:hover,
+  .resource:hover,
+  .exam-card:hover {
+    transform: none;
+  }
+}
+@media print {
+  .header,
+  .topline,
+  .bottom-nav,
+  .back-top,
+  .toast,
+  .hero-art,
+  .hero-actions,
+  .search-wrap,
+  .footer {
+    display: none !important;
+  }
+  body {
+    color: #111;
+    background: white;
+  }
+  .section {
+    padding: 20px 0;
+    break-inside: avoid;
+  }
+  .feature-card,
+  .class-card,
+  .exam-card,
+  .guidance-card,
+  .resource {
+    box-shadow: none;
+    break-inside: avoid;
+  }
 }
 
-/* Quick resource grid */
-.resource-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
+
+/* JKBOSE Results — native-app style screen layout */
+:root {
+  --app-bg: #f3f6fb;
+  --app-card: #ffffff;
+  --app-blue: #1769dc;
 }
-.resource-card{
-  min-width:0;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:13px 11px;
-  text-align:left;
-  transition:.2s;
+html, body { min-height: 100%; background: var(--app-bg); }
+body { overscroll-behavior-y: contain; }
+.app { min-height: 100dvh; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+.topline { display: none !important; }
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid #e9eef6;
+  box-shadow: 0 3px 16px rgba(17,43,82,.045);
 }
-.resource-card:active{transform:scale(.98)}
-.resource-icon{
-  width:39px;height:39px;
-  flex-shrink:0;
-  border-radius:12px;
-  display:grid;place-items:center;
-  background:var(--blue-light);
-  color:var(--blue);
-  font-size:15px;
+.header-row { min-height: 64px; }
+.header .container { width: min(100% - 30px, 760px); }
+.brand { gap: 10px; }
+.brand-icon { width: 39px; height: 39px; border-radius: 13px; }
+.brand-subtitle { text-transform: none; letter-spacing: .015em; font-size: 9px; }
+.nav { display: none; }
+.menu-btn { display: none !important; }
+.mobile-menu { display: none !important; }
+.header-tools { margin-left: auto; }
+.icon-btn { width: 39px; height: 39px; border-radius: 13px; background: #f6f8fc; }
+main { width: min(100%, 760px); margin: 0 auto; }
+.app-screen { min-height: calc(100dvh - 148px); animation: screenEnter .22s ease both; }
+.app-screen[hidden] { display: none !important; }
+@keyframes screenEnter {
+  from { opacity: .65; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.resource-card strong{
-  font-size:11px;
-  display:block;
-  color:var(--navy);
-  line-height:1.4;
+.app-screen > .hero {
+  padding: 25px 0 21px;
+  background: linear-gradient(145deg,#edf4ff 0%,#f8fbff 58%,#eef7ff 100%);
+  border-bottom: 1px solid #e7eef9;
 }
-.resource-card small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  margin-top:4px;
-  line-height:1.4;
+.hero::after { width: 260px; height: 260px; top: -175px; right: -110px; }
+.hero-grid { display: block; }
+.hero-copy { max-width: 620px; }
+.hero .container, .app-screen > .section .container,
+.app-screen > .search-wrap { width: min(100% - 30px, 700px); }
+.eyebrow { padding: 6px 10px; font-size: 8px; }
+.hero h1 { max-width: 520px; margin: 13px 0 9px; font-size: clamp(29px,6vw,43px); line-height: 1.13; }
+.hero-copy > p { max-width: 570px; font-size: 12px; line-height: 1.65; }
+.hero-actions { margin-top: 15px; }
+.hero-note { margin-top: 12px; font-size: 9px; }
+.hero-art { display: none; }
+.search-wrap { margin: 15px auto 0; }
+.search-box { grid-template-columns: minmax(0,1fr) auto; padding: 7px; border-radius: 15px; }
+.search-box .btn { width: auto; min-width: 92px; }
+.section { padding: 27px 0; }
+.section-head { margin-bottom: 16px; }
+.section-title { font-size: clamp(22px,4.8vw,29px); line-height: 1.2; }
+.section-desc { font-size: 11px; line-height: 1.6; }
+.kicker { font-size: 9px; }
+.stats { gap: 9px; margin-top: 16px; }
+.stat { padding: 13px; border-radius: 15px; }
+.cards-3, .class-grid, .resource-grid, .guidance-grid { gap: 11px; }
+.feature-card, .class-card, .exam-card, .guidance-card, .resource,
+.panel, .notice-panel, .saved-panel {
+  border-radius: 17px;
+  box-shadow: 0 4px 17px rgba(23,48,88,.045);
+}
+.class-card, .feature-card, .resource { padding: 17px; }
+.search-wrap + .section { padding-top: 25px; }
+.contact-grid { gap: 12px; }
+.contact-intro, .contact-content { border-radius: 18px; }
+.footer { margin-top: 0; padding: 24px 0 28px; }
+.footer .container { width: min(100% - 30px,700px); }
+.footer-grid { gap: 18px; }
+.footer-bottom { font-size: 10px; }
+.bottom-nav {
+  position: fixed;
+  z-index: 100;
+  right: 10px;
+  bottom: max(9px, env(safe-area-inset-bottom));
+  left: 10px;
+  width: auto;
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 3px;
+  padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+  border: 1px solid rgba(222,230,242,.92);
+  border-radius: 20px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 30px rgba(20,42,78,.14);
+  backdrop-filter: blur(22px);
+}
+.bottom-nav button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 13px;
+  color: #8794a9;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 700;
+}
+.bottom-nav button i { font-size: 17px; }
+.bottom-nav button.active { color: var(--blue); background: #edf4ff; }
+.back-top { display: none !important; }
+.toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+.dialog-backdrop { z-index: 120; }
+@media (min-width: 621px) {
+  .header .container { width: min(100% - 48px,760px); }
+  .hero .container, .app-screen > .section .container,
+  .app-screen > .search-wrap { width: min(100% - 48px,700px); }
+  .app-screen > .section .cards-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app-screen > .section .class-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .app-screen > .section .resource-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 620px) {
+  .app { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .header-row { min-height: 60px; }
+  .hero { padding: 24px 0 20px; }
+  .hero h1 { font-size: clamp(29px,8.5vw,39px); }
+  .hero-copy > p { font-size: 11px; }
+  .hero-actions .btn { min-height: 40px; }
+  .section { padding: 25px 0; }
+  .section-head { display: block; }
+  .section-head > .text-link { display: inline-flex; margin-top: 9px; }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cards-3, .class-grid, .resource-grid, .guidance-grid,
+  .exam-grid, .service-grid, .contact-grid { grid-template-columns: 1fr; }
+  .search-box { grid-template-columns: minmax(0,1fr) auto; }
+  .search-box .btn { min-width: 78px; padding-inline: 10px; }
+  .footer { padding-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-screen { animation: none; }
 }
 
-/* Information cards */
-.info-card{
-  background:white;
-  border:1px solid var(--line);
-  padding:15px;
-  border-radius:16px;
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-}
-.info-symbol{
-  width:37px;height:37px;
-  flex-shrink:0;
-  display:grid;place-items:center;
-  border-radius:12px;
-  background:#fff4e6;
-  color:#d88929;
-}
-.info-card strong{font-size:12px;color:var(--navy)}
-.info-card p{
-  font-size:10px;
-  line-height:1.7;
-  color:var(--muted);
-  margin:5px 0 0;
-}
-
-/* Recent information */
-.notice-list{display:grid;gap:10px}
-.notice-item{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:14px;
-  display:flex;
-  gap:12px;
-  align-items:center;
-}
-.notice-icon{
-  width:38px;height:38px;flex-shrink:0;
-  display:grid;place-items:center;
-  border-radius:12px;
-  color:var(--blue);
-  background:var(--blue-light);
-}
-.notice-item strong{font-size:11px;color:var(--navy);display:block}
-.notice-item p{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.6}
-.notice-item button{
-  margin-left:auto;
-  border:0;background:transparent;
-  color:var(--blue);font-size:11px;
-}
-
-/* Result screen */
-.page-banner{
-  background:linear-gradient(130deg,#0c367f,#1763e9);
-  padding:21px;
-  color:white;
-  border-radius:20px;
-  margin-bottom:18px;
-}
-.page-banner h1{
-  font:800 23px Manrope,sans-serif;
-  margin:7px 0;
-  letter-spacing:-.7px;
-}
-.page-banner p{font-size:11px;color:#dbeaff;line-height:1.7;margin:0}
-.page-banner .section-label{color:#a9ceff}
-.result-option{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px;
-  margin-bottom:11px;
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-.result-option .class-icon{margin:0;flex-shrink:0}
-.result-option-text{flex:1;min-width:0}
-.result-option strong{font-size:13px;color:var(--navy);display:block}
-.result-option small{font-size:10px;color:var(--muted);display:block;margin-top:5px;line-height:1.5}
-.open-link{
-  border:0;background:var(--blue-light);
-  color:var(--blue);
-  width:34px;height:34px;border-radius:11px;
-  flex-shrink:0;
-}
-
-/* Saved resources */
-.empty-card{
-  text-align:center;
-  background:white;
-  border:1px dashed #d7deeb;
-  border-radius:18px;
-  padding:30px 20px;
-}
-.empty-card i{font-size:27px;color:#9aabc4}
-.empty-card h3{font-size:14px;color:var(--navy);margin:12px 0 6px}
-.empty-card p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
-
-/* FAQ */
-.faq-list{display:grid;gap:10px}
-.faq-item{
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:white;
-  overflow:hidden;
-}
-.faq-question{
-  width:100%;border:0;background:white;
-  padding:15px;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;text-align:left;
-  font-size:11px;font-weight:800;color:var(--navy);
-}
-.faq-question i{color:var(--blue);transition:.2s}
-.faq-answer{
-  display:none;
-  padding:0 15px 15px;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.8;
-}
-.faq-item.open .faq-answer{display:block}
-.faq-item.open .faq-question i{transform:rotate(180deg)}
-
-/* Policy links */
-.policy-list{display:grid;gap:9px}
-.policy-link{
-  display:flex;align-items:center;gap:12px;
-  background:white;border:1px solid var(--line);
-  border-radius:14px;padding:14px;
-}
-.policy-link .resource-icon{width:36px;height:36px}
-.policy-link strong{font-size:11px;color:var(--navy);display:block}
-.policy-link small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
-.policy-link>i{margin-left:auto;color:#98a5b8;font-size:12px}
-
-/* Bottom navigation */
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:100%;
-  max-width:650px;
-  height:calc(66px + env(safe-area-inset-bottom));
-  padding:7px 8px calc(7px + env(safe-area-inset-bottom));
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  background:rgba(255,255,255,.97);
-  border-top:1px solid var(--line);
-  backdrop-filter:blur(20px);
-  z-index:50;
-}
-.nav-item{
-  border:0;background:transparent;
-  color:#9aa6b8;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  gap:5px;
-  font-size:9px;font-weight:700;
-}
-.nav-item i{font-size:17px}
-.nav-item.active{color:var(--blue)}
-.nav-item.active i{transform:translateY(-1px)}
-
-/* Modal */
-.modal-backdrop{
-  display:none;
-  position:fixed;inset:0;
-  background:#071a38a8;
-  z-index:100;
-  padding:20px;
-  align-items:center;justify-content:center;
-}
-.modal-backdrop.show{display:flex}
-.modal{
-  width:100%;max-width:420px;
-  background:white;border-radius:22px;
-  padding:22px;
-  box-shadow:0 25px 70px #0003;
-  animation:screenIn .2s ease;
-}
-.modal-top{display:flex;align-items:center;justify-content:space-between}
-.modal-top h3{font:800 17px Manrope,sans-serif;margin:0;color:var(--navy)}
-.modal-close{
-  width:34px;height:34px;border:0;
-  background:#f1f4f9;color:#66758d;border-radius:11px;
-}
-.modal p{font-size:11px;line-height:1.8;color:var(--muted)}
-.modal-action{
-  width:100%;height:43px;border:0;
-  border-radius:12px;background:var(--blue);
-  color:white;font-weight:800;font-size:11px;
-  margin-top:10px;
-}
-
-/* Toast */
-.toast{
-  position:fixed;z-index:150;
-  bottom:calc(var(--bottom) + 13px);
-  left:50%;transform:translate(-50%,15px);
-  background:#102344;color:white;
-  padding:11px 16px;border-radius:12px;
-  font-size:11px;font-weight:700;
-  opacity:0;pointer-events:none;
-  transition:.25s;
-  width:max-content;max-width:90%;
-  text-align:center;
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(min-width:651px){
-  body{padding:20px 0}
-  .app{border-radius:24px;box-shadow:0 10px 60px #132c5010}
-  .app-header{border-radius:24px 24px 0 0}
-  .bottom-nav{bottom:20px;border-radius:0 0 24px 24px}
-  .app{padding-bottom:90px}
-}
-@media(max-width:370px){
-  .content{padding-left:13px;padding-right:13px}
-  .class-grid{gap:7px}
-  .class-card{padding:12px 8px}
-  .class-card strong{font-size:12px}
-  .hero h2{font-size:22px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
 </style>
 </head>
-
 <body>
 <div class="app">
-
-  <header class="app-header">
-    <a href="#home" class="brand" aria-label="JKBOSE Results Home" onclick="showScreen('home')">
-      <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
-      <div>
-        <div class="brand-title">JKBOSE Results</div>
-        <div class="brand-sub">STUDENT INFORMATION PORTAL</div>
+  <div class="topline"><i class="fa-solid fa-graduation-cap"></i> STUDENT INFORMATION · EXAMINATION UPDATES · RESULT RESOURCES</div>
+  <header class="header">
+    <div class="container">
+      <div class="header-row">
+        <a class="brand" href="#home" aria-label="JKBOSE Results home">
+          <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span class="brand-text"><span class="brand-title">JKBOSE Results</span><span class="brand-subtitle">Student Information Hub</span></span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="active" data-go="home">Home</button>
+          <button data-go="classes">Classes</button>
+          <button data-go="updates">Updates</button>
+          <button data-go="exams">Exams</button>
+          <button data-go="guidance">Guidance</button>
+          <button data-go="resources">Resources</button>
+          <button data-go="contact">Contact</button>
+        </nav>
+        <div class="header-tools">
+          <button class="icon-btn" id="searchJump" type="button" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
       </div>
-    </a>
-    <div class="header-actions">
-      <button class="icon-btn" aria-label="Saved resources" onclick="showScreen('saved')">
-        <i class="fa-regular fa-bookmark"></i>
-      </button>
-      <button class="icon-btn" aria-label="More information" onclick="showScreen('more')">
-        <i class="fa-solid fa-ellipsis"></i>
-      </button>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <button data-go="home">Home</button><button data-go="classes">Classes</button>
+        <button data-go="updates">Updates</button><button data-go="exams">Exams</button>
+        <button data-go="guidance">Guidance</button><button data-go="resources">Resources</button>
+        <button data-go="saved">Saved</button><button data-go="contact">Contact</button>
+      </nav>
     </div>
   </header>
 
-  <!-- HOME -->
-  <main class="screen active" id="screen-home">
-    <div class="content">
-
-      <div class="greeting">
-        <div>
-          <div class="section-label">WELCOME TO YOUR STUDENT HUB</div>
-          <h1>Hello, Student <span style="color:#1763e9">!</span></h1>
-          <p>Explore examination information and useful resources.</p>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> A smarter student information space</span>
+          <h1>Your academic journey, <span>made simpler.</span></h1>
+          <p>Find class-wise information, examination guidance, result resources and useful student links in one organised place. Explore what you need through a clean, focused and mobile-friendly experience.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#classes">Explore classes <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-light" href="#resources">Browse resources <i class="fa-regular fa-folder-open"></i></a>
+          </div>
+          <div class="hero-note"><i class="fa-solid fa-circle-check"></i> Clear navigation · Useful links · Student-focused information</div>
         </div>
-        <div class="date-pill" id="todayDate">Today</div>
-      </div>
-
-      <section class="hero">
-        <div class="hero-top">
-          <span class="hero-tag"><i class="fa-solid fa-circle"></i> STUDENT RESOURCE CENTRE</span>
-          <div class="hero-art"><i class="fa-solid fa-graduation-cap"></i></div>
-        </div>
-        <h2>Your academic journey.<br><span>One place to explore.</span></h2>
-        <p>Find class-wise examination resources, result information, educational documents and important official links for Jammu and Kashmir students.</p>
-        <div class="hero-buttons">
-          <button class="primary-white" onclick="showScreen('results')">Explore Results <i class="fa-solid fa-arrow-right"></i></button>
-          <a class="outline-white" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Official Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-        </div>
-      </section>
-
-      <div class="search-box">
-        <p class="search-title">What are you looking for?</p>
-        <div class="search-control">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input id="mainSearch" type="search" placeholder="Search class, syllabus, gazette, resources..." autocomplete="off">
-          <button aria-label="Search" onclick="performSearch()"><i class="fa-solid fa-arrow-right"></i></button>
+        <div class="hero-art reveal" aria-label="Student information dashboard illustration">
+          <div class="orbit"></div>
+          <div class="dashboard">
+            <div class="dashboard-head"><span class="dashboard-label">Student dashboard</span><span class="dashboard-chip">Explore</span></div>
+            <h2>Stay informed.</h2>
+            <p>Your learning and examination essentials.</p>
+            <div class="dash-row"><span class="dash-icon"><i class="fa-solid fa-book-open"></i></span><span><strong>Class information</strong><small>Explore class-wise sections</small></span></div>
+            <div class="dash-row"><span class="dash-icon"><i class="fa-solid fa-calendar-days"></i></span><span><strong>Exam updates</strong><small>Find useful examination links</small></span></div>
+            <div class="dash-row"><span class="dash-icon"><i class="fa-solid fa-bookmark"></i></span><span><strong>Saved resources</strong><small>Keep important links handy</small></span></div>
+          </div>
+          <div class="bubble bubble-a"><i class="fa-solid fa-bolt"></i> Quick access</div>
+          <div class="bubble bubble-b"><i class="fa-solid fa-layer-group"></i> Organised resources</div>
         </div>
       </div>
+    </section>
 
-      <div class="section-row">
-        <h2>Examination Classes</h2>
-        <button class="small-link" onclick="showScreen('results')">View all <i class="fa-solid fa-arrow-right"></i></button>
-      </div>
-
-      <div class="class-grid searchable-area" id="homeClasses">
-        <button class="class-card searchable" data-keywords="class 10 tenth matric secondary result" onclick="openClass('10th')">
-          <div class="class-icon c-blue"><i class="fa-solid fa-book-open"></i></div>
-          <strong>Class 10th</strong>
-          <small>Secondary School</small>
-          <div class="card-arrow">Explore <i class="fa-solid fa-arrow-right"></i></div>
-        </button>
-        <button class="class-card searchable" data-keywords="class 11 eleventh higher secondary part one result" onclick="openClass('11th')">
-          <div class="class-icon c-green"><i class="fa-solid fa-book-bookmark"></i></div>
-          <strong>Class 11th</strong>
-          <small>Higher Secondary I</small>
-          <div class="card-arrow">Explore <i class="fa-solid fa-arrow-right"></i></div>
-        </button>
-        <button class="class-card searchable" data-keywords="class 12 twelfth higher secondary part two result" onclick="openClass('12th')">
-          <div class="class-icon c-orange"><i class="fa-solid fa-graduation-cap"></i></div>
-          <strong>Class 12th</strong>
-          <small>Higher Secondary II</small>
-          <div class="card-arrow">Explore <i class="fa-solid fa-arrow-right"></i></div>
-        </button>
-      </div>
-
-      <div class="section-row">
-        <h2>Student Resources</h2>
-        <button class="small-link" onclick="showScreen('resources')">See all <i class="fa-solid fa-arrow-right"></i></button>
-      </div>
-
-      <div class="resource-grid">
-        <button class="resource-card searchable" data-keywords="official board website jkbose portal" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-building-columns"></i></span>
-          <span><strong>Official Board</strong><small>JKBOSE website</small></span>
-        </button>
-        <button class="resource-card searchable" data-keywords="gazette result pdf marksheet" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-file-pdf"></i></span>
-          <span><strong>Result Gazettes</strong><small>Official documents</small></span>
-        </button>
-        <button class="resource-card searchable" data-keywords="syllabus curriculum subject" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-book"></i></span>
-          <span><strong>Syllabus</strong><small>Academic resources</small></span>
-        </button>
-        <button class="resource-card searchable" data-keywords="notifications circular announcement" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-bell"></i></span>
-          <span><strong>Notifications</strong><small>Board announcements</small></span>
-        </button>
-      </div>
-
-      <div class="section-row">
-        <h2>Important Information</h2>
-      </div>
-
-      <div class="info-card">
-        <div class="info-symbol"><i class="fa-solid fa-shield-halved"></i></div>
-        <div>
-          <strong>Verify information from official sources</strong>
-          <p>Examination results, marksheets, notifications and academic decisions should always be checked against the relevant official JKBOSE publication. This platform does not issue or certify Board results.</p>
-        </div>
-      </div>
-
-      <div class="section-row">
-        <h2>How to check your result</h2>
-      </div>
-
-      <div class="notice-list">
-        <div class="notice-item">
-          <div class="notice-icon">01</div>
-          <div><strong>Visit the official Board website</strong><p>Open the official JKBOSE portal and find the relevant examination notification.</p></div>
-        </div>
-        <div class="notice-item">
-          <div class="notice-icon">02</div>
-          <div><strong>Select your examination</strong><p>Choose the correct class, examination session and result service.</p></div>
-        </div>
-        <div class="notice-item">
-          <div class="notice-icon">03</div>
-          <div><strong>Check and verify your details</strong><p>Follow the official instructions and verify your result against Board-issued documents.</p></div>
-        </div>
-      </div>
-
+    <div class="container search-wrap" id="search">
+      <form class="search-box" id="searchForm" role="search">
+        <label class="search-field" for="siteSearch"><i class="fa-solid fa-magnifying-glass"></i><input id="siteSearch" type="search" placeholder="Search classes, resources, guidance or services..." autocomplete="off"></label>
+        <button class="btn btn-primary" type="submit">Search <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
     </div>
+
+    <section class="section section-white" aria-labelledby="overviewHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="kicker">Explore with clarity</span><h2 class="section-title" id="overviewHeading">Everything organised for students</h2><p class="section-desc">Move between academic sections, examination information and useful student resources without navigating through cluttered pages.</p></div>
+          <a class="text-link" href="#resources">View resources <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="stats">
+          <article class="stat reveal"><i class="fa-solid fa-school"></i><strong>3</strong><span>Senior school classes</span></article>
+          <article class="stat reveal"><i class="fa-solid fa-compass"></i><strong>One hub</strong><span>Organised student information</span></article>
+          <article class="stat reveal"><i class="fa-solid fa-bookmark"></i><strong>Save</strong><span>Keep useful links for later</span></article>
+          <article class="stat reveal"><i class="fa-solid fa-mobile-screen-button"></i><strong>Mobile</strong><span>Designed for smaller screens</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="features">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">A connected experience</span><h2 class="section-title">Tools and information in one place</h2><p class="section-desc">A simple starting point for common academic tasks, from finding class details to keeping track of important student resources.</p></div></div>
+        <div class="cards-3">
+          <a class="feature-card reveal" href="#classes"><span class="feature-icon"><i class="fa-solid fa-book-open"></i></span><h3>Class information</h3><p>Explore dedicated sections for Class 10th, Class 11th and Class 12th.</p><i class="fa-solid fa-arrow-right card-arrow"></i></a>
+          <a class="feature-card reveal" href="#updates"><span class="feature-icon"><i class="fa-solid fa-bell"></i></span><h3>Latest updates</h3><p>Use official source links to check notices and newly published information.</p><i class="fa-solid fa-arrow-right card-arrow"></i></a>
+          <a class="feature-card reveal" href="#exams"><span class="feature-icon"><i class="fa-solid fa-calendar-check"></i></span><h3>Examination centre</h3><p>Find examination-related sections and guidance for common student needs.</p><i class="fa-solid fa-arrow-right card-arrow"></i></a>
+          <a class="feature-card reveal" href="#guidance"><span class="feature-icon"><i class="fa-solid fa-compass"></i></span><h3>Student guidance</h3><p>Read practical checklists for preparation, result checking and next steps.</p><i class="fa-solid fa-arrow-right card-arrow"></i></a>
+          <a class="feature-card reveal" href="#services"><span class="feature-icon"><i class="fa-solid fa-file-circle-check"></i></span><h3>Post-result services</h3><p>Understand common post-result categories and where to verify them.</p><i class="fa-solid fa-arrow-right card-arrow"></i></a>
+          <a class="feature-card reveal" href="#saved"><span class="feature-icon"><i class="fa-solid fa-bookmark"></i></span><h3>Saved resources</h3><p>Bookmark useful links on this device for faster access next time.</p><i class="fa-solid fa-arrow-right card-arrow"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="classes">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">Academic sections</span><h2 class="section-title">Choose your class</h2><p class="section-desc">Select a class to explore its overview, examination preparation pointers, result-related information and relevant official resources.</p></div></div>
+        <div class="class-grid">
+          <article class="class-card reveal"><div class="class-top"><span class="class-number">10</span><span class="tag">Secondary</span></div><h3>Class 10th</h3><p>Explore secondary-level examination information, preparation guidance and result resources.</p><div class="class-footer"><span>Class overview and links</span><button class="arrow-btn" data-class="10" type="button" aria-label="Open Class 10 details"><i class="fa-solid fa-arrow-right"></i></button></div></article>
+          <article class="class-card reveal"><div class="class-top"><span class="class-number">11</span><span class="tag">Higher Secondary</span></div><h3>Class 11th</h3><p>Find higher-secondary academic information, examination guidance and relevant result links.</p><div class="class-footer"><span>Class overview and links</span><button class="arrow-btn" data-class="11" type="button" aria-label="Open Class 11 details"><i class="fa-solid fa-arrow-right"></i></button></div></article>
+          <article class="class-card reveal"><div class="class-top"><span class="class-number">12</span><span class="tag">Higher Secondary</span></div><h3>Class 12th</h3><p>Access senior-secondary information, result resources and guidance for future academic steps.</p><div class="class-footer"><span>Class overview and links</span><button class="arrow-btn" data-class="12" type="button" aria-label="Open Class 12 details"><i class="fa-solid fa-arrow-right"></i></button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="updates">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">Stay informed</span><h2 class="section-title">Updates and announcements</h2><p class="section-desc">Use the official website to confirm the latest notices, circulars, dates and examination-related announcements. This page does not fabricate or automatically publish live notice data.</p></div><a class="text-link" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Official website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+        <div class="two-col">
+          <div class="panel reveal">
+            <div class="panel-head"><h3>Where to check updates</h3><small>Source links</small></div>
+            <div class="update-list">
+              <a class="update" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer"><span class="update-badge"><strong>01</strong>SOURCE</span><span class="update-copy"><strong>Official JKBOSE website</strong><span>Check current notifications, circulars, dates and board announcements.</span></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a class="update" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer"><span class="update-badge"><strong>02</strong>EXAM</span><span class="update-copy"><strong>Examination information</strong><span>Verify examination notices, schedules and instructions from the official source.</span></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a class="update" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer"><span class="update-badge"><strong>03</strong>RESULT</span><span class="update-copy"><strong>Result-related announcements</strong><span>Use board-published result links and follow the instructions provided there.</span></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+          <aside class="notice-panel reveal">
+            <div class="panel-head"><h3>Important reminder</h3><small>For every student</small></div>
+            <span class="notice-icon"><i class="fa-solid fa-circle-info"></i></span>
+            <h4>Always verify dates and notices.</h4>
+            <p>Examination schedules, result dates, application windows and instructions can change. Confirm the latest information on the official JKBOSE website before taking action.</p>
+            <a class="btn" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Visit JKBOSE <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="exams">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">Examination centre</span><h2 class="section-title">Examination information</h2><p class="section-desc">Helpful starting points for students preparing for examinations or checking examination-related information.</p></div></div>
+        <div class="exam-grid">
+          <article class="exam-card reveal"><span class="exam-icon"><i class="fa-solid fa-calendar-days"></i></span><div><h3>Date sheets and schedules</h3><p>Check the board's published date sheets and confirm the applicable session and class.</p><a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Check official notices <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+          <article class="exam-card reveal"><span class="exam-icon"><i class="fa-solid fa-clipboard-list"></i></span><div><h3>Examination notifications</h3><p>Review instructions, examination notices and updates issued by the board.</p><a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Open board website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+          <article class="exam-card reveal"><span class="exam-icon"><i class="fa-solid fa-id-card"></i></span><div><h3>Admit card information</h3><p>Follow official instructions for admit cards, examination centres and corrections.</p><a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Find official information <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+          <article class="exam-card reveal"><span class="exam-icon"><i class="fa-solid fa-file-circle-check"></i></span><div><h3>Result announcements</h3><p>Use official result announcements and carefully enter the details requested by the board.</p><a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Check result updates <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="guidance">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">Student guidance hub</span><h2 class="section-title">Small steps. Better preparation.</h2><p class="section-desc">Practical reminders to help you prepare, keep documents organised and approach examination and result processes carefully.</p></div></div>
+        <div class="guidance-grid">
+          <article class="guidance-card reveal"><i class="fa-solid fa-book-open-reader"></i><h3>Plan your preparation</h3><p>Divide your syllabus into manageable topics, set realistic study targets and revise regularly.</p></article>
+          <article class="guidance-card reveal"><i class="fa-solid fa-clock"></i><h3>Practise time management</h3><p>Use timed practice sessions and review how effectively you complete each section.</p></article>
+          <article class="guidance-card reveal"><i class="fa-solid fa-file-lines"></i><h3>Keep documents ready</h3><p>Keep your roll number, registration details and relevant school documents accessible.</p></article>
+          <article class="guidance-card reveal"><i class="fa-solid fa-circle-check"></i><h3>Read instructions carefully</h3><p>Review the latest official instructions before examinations, applications or result-related requests.</p></article>
+          <article class="guidance-card reveal"><i class="fa-solid fa-shield-halved"></i><h3>Protect your information</h3><p>Enter personal and examination details only on websites you have verified as appropriate.</p></article>
+          <article class="guidance-card reveal"><i class="fa-solid fa-arrow-trend-up"></i><h3>Plan your next step</h3><p>After results, compare academic options and confirm admission requirements with institutions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="services">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">After the result</span><h2 class="section-title">Post-result services and next steps</h2><p class="section-desc">Understand common categories of post-result processes. Eligibility, deadlines, fees and procedures must always be confirmed through the latest official notification.</p></div></div>
+        <div class="service-grid">
+          <article class="service reveal"><i class="fa-solid fa-magnifying-glass"></i><div><strong>Re-evaluation or rechecking</strong><span>Check whether an application window is open and read the exact instructions.</span></div></article>
+          <article class="service reveal"><i class="fa-solid fa-file-circle-plus"></i><div><strong>Photocopy of answer script</strong><span>Review current rules, eligibility and the application process before submitting a request.</span></div></article>
+          <article class="service reveal"><i class="fa-solid fa-pen-to-square"></i><div><strong>Marks or detail correction</strong><span>Ask the relevant school or board office about the authorised correction procedure.</span></div></article>
+          <article class="service reveal"><i class="fa-solid fa-certificate"></i><div><strong>Certificates and documents</strong><span>Confirm the process for marks certificates, migration documents and other records.</span></div></article>
+          <article class="service reveal"><i class="fa-solid fa-rotate"></i><div><strong>Supplementary or improvement exams</strong><span>Check official eligibility conditions, subject rules, dates and application details.</span></div></article>
+          <article class="service reveal"><i class="fa-solid fa-school"></i><div><strong>Admission and subject choices</strong><span>Consult the receiving institution for current admission criteria and subject availability.</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="resources">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">Useful links</span><h2 class="section-title">Student resource library</h2><p class="section-desc">Save frequently used resources on this device. Official links open the JKBOSE website; use its current navigation to locate the relevant notice or service.</p></div></div>
+        <div class="toolbar reveal">
+          <div class="filters" role="group" aria-label="Filter resources">
+            <button class="filter active" type="button" data-filter="all">All resources</button>
+            <button class="filter" type="button" data-filter="official">Official</button>
+            <button class="filter" type="button" data-filter="study">Study</button>
+            <button class="filter" type="button" data-filter="support">Support</button>
+          </div>
+          <span class="resource-type" id="resourceCount">0 resources</span>
+        </div>
+        <div class="resource-grid" id="resourceGrid">
+          <article class="resource reveal" data-category="official" data-title="JKBOSE official website"><div class="resource-top"><i class="fa-solid fa-building-columns"></i><span class="resource-type">Official</span></div><h3>JKBOSE official website</h3><p>Open the board website to locate current notices, results, schedules and official information.</p><div class="resource-actions"><a class="resource-open" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Open website <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="save-btn" type="button" data-save="JKBOSE official website" data-url="https://jkbose.jk.gov.in/" aria-label="Save JKBOSE official website"><i class="fa-regular fa-bookmark"></i></button></div></article>
+          <article class="resource reveal" data-category="official" data-title="Official notifications"><div class="resource-top"><i class="fa-solid fa-bullhorn"></i><span class="resource-type">Official</span></div><h3>Official notifications</h3><p>Find board-issued notices and announcements through the official website.</p><div class="resource-actions"><a class="resource-open" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Find notices <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="save-btn" type="button" data-save="Official notifications" data-url="https://jkbose.jk.gov.in/" aria-label="Save notifications"><i class="fa-regular fa-bookmark"></i></button></div></article>
+          <article class="resource reveal" data-category="official" data-title="Result information"><div class="resource-top"><i class="fa-solid fa-square-poll-vertical"></i><span class="resource-type">Official</span></div><h3>Result information</h3><p>Check official result announcements and follow the instructions for your examination.</p><div class="resource-actions"><a class="resource-open" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Check updates <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="save-btn" type="button" data-save="Result information" data-url="https://jkbose.jk.gov.in/" aria-label="Save result information"><i class="fa-regular fa-bookmark"></i></button></div></article>
+          <article class="resource reveal" data-category="study" data-title="Class 10 information"><div class="resource-top"><i class="fa-solid fa-book"></i><span class="resource-type">Study</span></div><h3>Class 10th section</h3><p>Open the Class 10th overview for preparation reminders and relevant resource links.</p><div class="resource-actions"><a class="resource-open" href="#classes">Explore class <i class="fa-solid fa-arrow-right"></i></a><button class="save-btn" type="button" data-save="Class 10th section" data-url="#classes" aria-label="Save Class 10th"><i class="fa-regular fa-bookmark"></i></button></div></article>
+          <article class="resource reveal" data-category="study" data-title="Class 11 information"><div class="resource-top"><i class="fa-solid fa-book-open"></i><span class="resource-type">Study</span></div><h3>Class 11th section</h3><p>Open the Class 11th overview for academic information and examination guidance.</p><div class="resource-actions"><a class="resource-open" href="#classes">Explore class <i class="fa-solid fa-arrow-right"></i></a><button class="save-btn" type="button" data-save="Class 11th section" data-url="#classes" aria-label="Save Class 11th"><i class="fa-regular fa-bookmark"></i></button></div></article>
+          <article class="resource reveal" data-category="study" data-title="Class 12 information"><div class="resource-top"><i class="fa-solid fa-graduation-cap"></i><span class="resource-type">Study</span></div><h3>Class 12th section</h3><p>Open the Class 12th overview for senior-secondary information and next-step guidance.</p><div class="resource-actions"><a class="resource-open" href="#classes">Explore class <i class="fa-solid fa-arrow-right"></i></a><button class="save-btn" type="button" data-save="Class 12th section" data-url="#classes" aria-label="Save Class 12th"><i class="fa-regular fa-bookmark"></i></button></div></article>
+          <article class="resource reveal" data-category="support" data-title="Student guidance"><div class="resource-top"><i class="fa-solid fa-compass"></i><span class="resource-type">Support</span></div><h3>Student guidance hub</h3><p>Review study planning, document preparation and result-related reminders.</p><div class="resource-actions"><a class="resource-open" href="#guidance">Read guidance <i class="fa-solid fa-arrow-right"></i></a><button class="save-btn" type="button" data-save="Student guidance hub" data-url="#guidance" aria-label="Save guidance"><i class="fa-regular fa-bookmark"></i></button></div></article>
+          <article class="resource reveal" data-category="support" data-title="Post result services"><div class="resource-top"><i class="fa-solid fa-file-circle-check"></i><span class="resource-type">Support</span></div><h3>Post-result services</h3><p>Review common post-result categories and verify current processes with the board.</p><div class="resource-actions"><a class="resource-open" href="#services">View services <i class="fa-solid fa-arrow-right"></i></a><button class="save-btn" type="button" data-save="Post-result services" data-url="#services" aria-label="Save services"><i class="fa-regular fa-bookmark"></i></button></div></article>
+          <article class="resource reveal" data-category="support" data-title="Contact and help"><div class="resource-top"><i class="fa-solid fa-headset"></i><span class="resource-type">Support</span></div><h3>Contact and help</h3><p>Find guidance on reporting a broken link, incorrect page information or a technical issue.</p><div class="resource-actions"><a class="resource-open" href="#contact">Get help <i class="fa-solid fa-arrow-right"></i></a><button class="save-btn" type="button" data-save="Contact and help" data-url="#contact" aria-label="Save contact help"><i class="fa-regular fa-bookmark"></i></button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="saved">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">Your personal shortlist</span><h2 class="section-title">Saved resources</h2><p class="section-desc">Bookmarks are stored locally in this browser on this device. Clearing browser data may remove your saved list.</p></div></div>
+        <div class="saved-panel reveal"><div class="panel-head"><h3>Your bookmarks</h3><small id="savedCount">0 saved</small></div><div class="saved-list" id="savedList"><div class="empty">You have not saved any resources yet. Use the bookmark icon in the resource library.</div></div></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="contact">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">Contact and assistance</span><h2 class="section-title">How can we help?</h2><p class="section-desc">Find the right place to start when you need help with a page, resource link, information correction or technical issue.</p></div></div>
+        <div class="contact-grid">
+          <div class="contact-intro reveal">
+            <span class="kicker">Support information</span>
+            <h3>We value clear and useful feedback.</h3>
+            <p>Reports from students help identify broken links, confusing instructions and technical problems. Share enough detail for the issue to be understood and checked.</p>
+            <div class="contact-details">
+              <div class="contact-detail"><i class="fa-solid fa-link"></i><div><strong>Broken or outdated link</strong><span>Include the page name and the link that is not opening.</span></div></div>
+              <div class="contact-detail"><i class="fa-solid fa-circle-exclamation"></i><div><strong>Incorrect information</strong><span>Share the exact text and a reliable source showing the correction.</span></div></div>
+              <div class="contact-detail"><i class="fa-solid fa-mobile-screen"></i><div><strong>Technical issue</strong><span>Mention your device, browser and the steps that caused the problem.</span></div></div>
+              <div class="contact-detail"><i class="fa-solid fa-lightbulb"></i><div><strong>Suggestion</strong><span>Describe the feature or improvement that would make the experience clearer.</span></div></div>
+            </div>
+          </div>
+          <div class="contact-content reveal">
+            <h3>Choose the right support route</h3>
+            <p>For board matters such as marks, certificates, examination forms, official result records or application status, contact the relevant board office or your school. Website feedback is for this information hub only.</p>
+            <div class="contact-topics">
+              <div class="topic"><i class="fa-solid fa-building-columns"></i><strong>Board-related query</strong><span>Use the official board website or appropriate board office.</span></div>
+              <div class="topic"><i class="fa-solid fa-school"></i><strong>School-related query</strong><span>Contact your school for student records and school-level matters.</span></div>
+              <div class="topic"><i class="fa-solid fa-globe"></i><strong>Website information</strong><span>Report a page issue with its exact title and URL.</span></div>
+              <div class="topic"><i class="fa-solid fa-screwdriver-wrench"></i><strong>Technical support</strong><span>Include device details, browser version and reproduction steps.</span></div>
+            </div>
+            <div class="contact-note"><strong>When reporting an issue, include:</strong> the page or section name, exact problem, date noticed, device/browser details for technical issues, and a screenshot when useful. Do not send passwords, OTPs or unnecessary personal information.</div>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">Official JKBOSE website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a class="btn btn-light" href="#home">Back to home <i class="fa-solid fa-arrow-up"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="about">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="kicker">About this information hub</span><h2 class="section-title">Built around student needs</h2><p class="section-desc">JKBOSE Results brings together organised class sections, student guidance and useful links so visitors can find relevant information more easily.</p></div></div>
+        <div class="cards-3">
+          <article class="feature-card reveal"><span class="feature-icon"><i class="fa-solid fa-layer-group"></i></span><h3>Organised content</h3><p>Information is grouped into clear sections to make common student tasks easier to find.</p></article>
+          <article class="feature-card reveal"><span class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><h3>Mobile-first design</h3><p>The layout adapts to phones, tablets and desktop screens with touch-friendly controls.</p></article>
+          <article class="feature-card reveal"><span class="feature-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span><h3>Source-aware links</h3><p>Board-specific information is directed to the official website for current verification.</p></article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- RESULTS -->
-  <main class="screen" id="screen-results">
-    <div class="content">
-      <div class="page-banner">
-        <div class="section-label">EXAMINATION CENTRE</div>
-        <h1>Examination Results</h1>
-        <p>Choose your class to find relevant examination information and continue to the official Board source.</p>
-      </div>
-
-      <div class="section-row"><h2>Select your class</h2></div>
-
-      <div class="result-option">
-        <div class="class-icon c-blue"><i class="fa-solid fa-book-open"></i></div>
-        <div class="result-option-text">
-          <strong>Class 10th</strong>
-          <small>Secondary School Examination</small>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home"><span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span><span class="brand-text"><span class="brand-title">JKBOSE Results</span><span class="brand-subtitle">Student Information Hub</span></span></a>
+          <p>A student-focused information space for class sections, examination guidance, result resources and useful academic links.</p>
         </div>
-        <button class="open-link" onclick="openClass('10th')" aria-label="Open class 10th"><i class="fa-solid fa-arrow-right"></i></button>
+        <div class="footer-col"><h4>Explore</h4><div class="footer-links"><a href="#classes">Classes</a><a href="#updates">Updates</a><a href="#exams">Examinations</a><a href="#guidance">Student guidance</a><a href="#resources">Resources</a><a href="#saved">Saved resources</a></div></div>
+        <div class="footer-col"><h4>Information</h4><div class="footer-links"><a href="#about">About</a><a href="#contact">Contact and help</a><a href="privacy-policy.html">Privacy policy</a><a href="disclaimer.html">Disclaimer</a><a href="terms-and-conditions.html">Terms and conditions</a><a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">JKBOSE website</a></div></div>
       </div>
-
-      <div class="result-option">
-        <div class="class-icon c-green"><i class="fa-solid fa-book-bookmark"></i></div>
-        <div class="result-option-text">
-          <strong>Class 11th</strong>
-          <small>Higher Secondary Part One</small>
-        </div>
-        <button class="open-link" onclick="openClass('11th')" aria-label="Open class 11th"><i class="fa-solid fa-arrow-right"></i></button>
-      </div>
-
-      <div class="result-option">
-        <div class="class-icon c-orange"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div class="result-option-text">
-          <strong>Class 12th</strong>
-          <small>Higher Secondary Part Two</small>
-        </div>
-        <button class="open-link" onclick="openClass('12th')" aria-label="Open class 12th"><i class="fa-solid fa-arrow-right"></i></button>
-      </div>
-
-      <div class="section-row"><h2>Before checking your result</h2></div>
-      <div class="info-card">
-        <div class="info-symbol"><i class="fa-solid fa-circle-info"></i></div>
-        <div>
-          <strong>Use the correct examination details</strong>
-          <p>Make sure you select the correct class and examination session. Never rely on unofficial screenshots or unverified result messages.</p>
-        </div>
-      </div>
-
-      <div class="section-row"><h2>Official result source</h2></div>
-      <button class="resource-card" style="width:100%" onclick="openExternal('https://jkbose.jk.gov.in/')">
-        <span class="resource-icon"><i class="fa-solid fa-globe"></i></span>
-        <span style="text-align:left;flex:1"><strong>JKBOSE Official Website</strong><small>Open the Board's official portal</small></span>
-        <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--blue)"></i>
-      </button>
+      <div class="footer-bottom"><span>Designed for a clearer student information experience.</span><a href="#home">Back to top <i class="fa-solid fa-arrow-up"></i></a></div>
     </div>
-  </main>
+  </footer>
 
-  <!-- RESOURCES -->
-  <main class="screen" id="screen-resources">
-    <div class="content">
-      <div class="section-label">STUDENT LEARNING HUB</div>
-      <h1 class="section-title">Educational Resources</h1>
-      <p class="section-desc">Explore useful educational destinations and examination-related resources.</p>
-
-      <div class="section-row"><h2>Academic Resources</h2></div>
-      <div class="resource-grid">
-        <button class="resource-card" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-book-open"></i></span>
-          <span><strong>Syllabus</strong><small>Subject and curriculum information</small></span>
-        </button>
-        <button class="resource-card" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-file-lines"></i></span>
-          <span><strong>Model Papers</strong><small>Examination preparation resources</small></span>
-        </button>
-        <button class="resource-card" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-file-pdf"></i></span>
-          <span><strong>Gazette Documents</strong><small>Board-issued publications</small></span>
-        </button>
-        <button class="resource-card" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-calendar-days"></i></span>
-          <span><strong>Datesheets</strong><small>Examination schedules</small></span>
-        </button>
-      </div>
-
-      <div class="section-row"><h2>Board Information</h2></div>
-      <div class="resource-grid">
-        <button class="resource-card" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-bullhorn"></i></span>
-          <span><strong>Notifications</strong><small>Official announcements</small></span>
-        </button>
-        <button class="resource-card" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-clipboard-check"></i></span>
-          <span><strong>Re-evaluation</strong><small>Examination-related services</small></span>
-        </button>
-        <button class="resource-card" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-circle-question"></i></span>
-          <span><strong>Board Information</strong><small>Official information and guidance</small></span>
-        </button>
-        <button class="resource-card" onclick="openExternal('https://jkbose.jk.gov.in/')">
-          <span class="resource-icon"><i class="fa-solid fa-building-columns"></i></span>
-          <span><strong>Official Portal</strong><small>JKBOSE website</small></span>
-        </button>
-      </div>
-
-      <div class="section-row"><h2>Helpful guidance</h2></div>
-      <div class="info-card">
-        <div class="info-symbol"><i class="fa-solid fa-lightbulb"></i></div>
-        <div>
-          <strong>Always check the publication date</strong>
-          <p>Examination notifications and academic documents may be revised. Confirm that a document relates to your examination session before relying on it.</p>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- SAVED -->
-  <main class="screen" id="screen-saved">
-    <div class="content">
-      <div class="section-label">YOUR PERSONAL COLLECTION</div>
-      <h1 class="section-title">Saved Resources</h1>
-      <p class="section-desc">Keep useful class and information links in one convenient place on this device.</p>
-
-      <div class="section-row"><h2>Your bookmarks</h2></div>
-      <div id="savedList"></div>
-
-      <div class="section-row"><h2>Available to save</h2></div>
-      <div class="result-option">
-        <div class="class-icon c-blue"><i class="fa-solid fa-book-open"></i></div>
-        <div class="result-option-text"><strong>Class 10th</strong><small>Secondary School resources</small></div>
-        <button class="open-link" onclick="toggleSave('Class 10th','class10')" aria-label="Save Class 10th"><i class="fa-regular fa-bookmark"></i></button>
-      </div>
-      <div class="result-option">
-        <div class="class-icon c-green"><i class="fa-solid fa-book-bookmark"></i></div>
-        <div class="result-option-text"><strong>Class 11th</strong><small>Higher Secondary Part One</small></div>
-        <button class="open-link" onclick="toggleSave('Class 11th','class11')" aria-label="Save Class 11th"><i class="fa-regular fa-bookmark"></i></button>
-      </div>
-      <div class="result-option">
-        <div class="class-icon c-orange"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div class="result-option-text"><strong>Class 12th</strong><small>Higher Secondary Part Two</small></div>
-        <button class="open-link" onclick="toggleSave('Class 12th','class12')" aria-label="Save Class 12th"><i class="fa-regular fa-bookmark"></i></button>
-      </div>
-    </div>
-  </main>
-
-  <!-- MORE / INFORMATION -->
-  <main class="screen" id="screen-more">
-    <div class="content">
-      <div class="section-label">INFORMATION CENTRE</div>
-      <h1 class="section-title">More Information</h1>
-      <p class="section-desc">Learn about this platform, its sources, privacy information and available support.</p>
-
-      <div class="section-row"><h2>About this platform</h2></div>
-      <div class="info-card">
-        <div class="info-symbol" style="background:#eaf1ff;color:#1763e9"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div>
-          <strong>Independent educational information platform</strong>
-          <p>JKBOSE Results is designed to help students discover examination-related resources and useful educational information for Jammu and Kashmir. It is not an official Board website and does not issue or certify results.</p>
-        </div>
-      </div>
-
-      <div class="section-row"><h2>Frequently Asked Questions</h2></div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">Is this an official JKBOSE application? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-answer">No. This is an independently developed educational information platform. It is not owned, operated, authorised or endorsed by JKBOSE or any government department. The official Board website is jkbose.jk.gov.in.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">Which classes are covered? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-answer">The platform provides educational resource navigation for Classes 10th, 11th and 12th.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">Can this platform issue my marksheet? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-answer">No. Official marksheets and results are issued or determined by the relevant authority. Use official Board services and documents for verification.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">Where does the information come from? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-answer">Educational information may be referenced from publicly available Board websites and publications. Always check the original source for accuracy and updates.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">Do I need to register? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-answer">Browsing the informational sections does not require an account. Saved resources are stored locally in your browser where supported.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">How can I report an issue? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-answer">Use the Contact Us option below to report a technical issue or share feedback about this platform.</div>
-        </div>
-      </div>
-
-      <div class="section-row"><h2>Legal & Privacy</h2></div>
-      <div class="policy-list">
-        <a class="policy-link" href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
-          <span class="resource-icon"><i class="fa-solid fa-user-shield"></i></span>
-          <span><strong>Privacy Policy</strong><small>How information is handled</small></span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <a class="policy-link" href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html">
-          <span class="resource-icon"><i class="fa-solid fa-scale-balanced"></i></span>
-          <span><strong>Disclaimer</strong><small>Important platform information</small></span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <a class="policy-link" href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html">
-          <span class="resource-icon"><i class="fa-solid fa-file-contract"></i></span>
-          <span><strong>Terms & Conditions</strong><small>Terms of use</small></span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <a class="policy-link" href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html">
-          <span class="resource-icon"><i class="fa-solid fa-circle-info"></i></span>
-          <span><strong>About Us</strong><small>Platform background and purpose</small></span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        <a class="policy-link" href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html">
-          <span class="resource-icon"><i class="fa-solid fa-envelope"></i></span>
-          <span><strong>Contact Us</strong><small>Feedback and support</small></span>
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
-      </div>
-
-      <div class="section-row"><h2>Official information</h2></div>
-      <button class="resource-card" style="width:100%" onclick="openExternal('https://jkbose.jk.gov.in/')">
-        <span class="resource-icon"><i class="fa-solid fa-building-columns"></i></span>
-        <span style="flex:1;text-align:left"><strong>JKBOSE Official Website</strong><small>Visit the original Board source</small></span>
-        <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--blue)"></i>
-      </button>
-
-      <div class="section-row"><h2>Contact support</h2></div>
-      <a class="resource-card" style="width:100%" href="mailto:contact@kashmiridevelopers.in">
-        <span class="resource-icon"><i class="fa-solid fa-envelope"></i></span>
-        <span style="flex:1"><strong>Email Support</strong><small>Contact the platform support team</small></span>
-        <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--blue)"></i>
-      </a>
-
-      <p style="font-size:9px;line-height:1.8;color:var(--muted);margin-top:22px">
-        JKBOSE Results is an independent educational platform. It is not affiliated with, authorised by, sponsored by or officially connected with JKBOSE or any government authority. Official results and academic decisions remain the responsibility of the relevant authorities.
-      </p>
-    </div>
-  </main>
-
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav" aria-label="Main app navigation">
-    <button class="nav-item active" data-screen="home" onclick="showScreen('home')">
-      <i class="fa-solid fa-house"></i><span>Home</span>
-    </button>
-    <button class="nav-item" data-screen="results" onclick="showScreen('results')">
-      <i class="fa-solid fa-file-circle-check"></i><span>Results</span>
-    </button>
-    <button class="nav-item" data-screen="resources" onclick="showScreen('resources')">
-      <i class="fa-solid fa-book-open"></i><span>Resources</span>
-    </button>
-    <button class="nav-item" data-screen="more" onclick="showScreen('more')">
-      <i class="fa-solid fa-grid-2"></i><span>More</span>
-    </button>
+  <nav class="bottom-nav" aria-label="App navigation">
+    <button class="active" data-go="home" type="button"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button data-go="classes" type="button"><i class="fa-solid fa-book-open"></i><span>Classes</span></button>
+    <button data-go="updates" type="button"><i class="fa-solid fa-bell"></i><span>Updates</span></button>
+    <button data-go="resources" type="button"><i class="fa-solid fa-folder-open"></i><span>Resources</span></button>
+    <button data-go="contact" type="button"><i class="fa-solid fa-grid-2"></i><span>More</span></button>
   </nav>
 
-</div>
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-<!-- Class details dialog -->
-<div class="modal-backdrop" id="classModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <div class="modal-top">
-      <h3 id="modalTitle">Class Resources</h3>
-      <button class="modal-close" onclick="closeModal()" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+  <div class="dialog-backdrop" id="classDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog">
+      <div class="dialog-head"><h2 id="dialogTitle">Class information</h2><button class="icon-btn" id="dialogClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="dialog-body" id="dialogBody"></div>
     </div>
-    <p id="modalDescription">Explore relevant examination information.</p>
-    <div class="info-card">
-      <div class="info-symbol" style="background:#eaf1ff;color:#1763e9"><i class="fa-solid fa-circle-info"></i></div>
-      <div>
-        <strong>Use the official Board source</strong>
-        <p>For current result notifications, marksheets, gazettes and examination information, continue to the official JKBOSE website.</p>
-      </div>
-    </div>
-    <button class="modal-action" onclick="openExternal('https://jkbose.jk.gov.in/')">Continue to Official Website <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
-    <button class="modal-action" style="background:#edf2fb;color:#435775" onclick="toggleSaveFromModal()">Save this class</button>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
-
-/* Navigation */
-const screenNames = ["home","results","resources","saved","more"];
-let currentClass = "";
-
-function showScreen(name) {
-  if (!screenNames.includes(name)) return;
-
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.toggle("active", screen.id === "screen-" + name);
-  });
-
-  document.querySelectorAll(".nav-item").forEach(button => {
-    button.classList.toggle("active", button.dataset.screen === name);
-  });
-
-  if (name === "saved") renderSaved();
-
-  window.scrollTo({top:0,behavior:"smooth"});
-  history.replaceState(null,"","#" + name);
-}
-
-/* Date */
-const dateElement = document.getElementById("todayDate");
-dateElement.textContent = new Intl.DateTimeFormat("en-IN", {
-  day:"numeric",month:"short"
-}).format(new Date());
-
-/* Class details */
-function openClass(className) {
-  currentClass = className;
-  document.getElementById("modalTitle").textContent = "Class " + className;
-  const descriptions = {
-    "10th":"Secondary School Examination resources and relevant Board information.",
-    "11th":"Higher Secondary Part One examination resources and relevant Board information.",
-    "12th":"Higher Secondary Part Two examination resources and relevant Board information."
+(function () {
+  const OFFICIAL_URL = "https://jkbose.jk.gov.in/";
+  const STORAGE_KEY = "jkboseResultsSavedResourcesV1";
+  const classData = {
+    "10": {
+      title: "Class 10th",
+      intro: "A quick guide to secondary-level examination information and student resources.",
+      groups: [
+        ["Before examinations", [
+          "Review the latest official date sheet and examination instructions.",
+          "Confirm your examination centre and admit-card details through the authorised route.",
+          "Keep your roll number and school information available."
+        ]],
+        ["Result checking", [
+          "Use the result link published by the board.",
+          "Enter the requested details carefully and check them before submission.",
+          "If a result page is unavailable, revisit the official website later."
+        ]],
+        ["After results", [
+          "Read the official notification before applying for any post-result service.",
+          "Discuss subject choices and next academic steps with your school.",
+          "Keep copies of relevant documents safely."
+        ]]
+      ]
+    },
+    "11": {
+      title: "Class 11th",
+      intro: "A quick guide to higher-secondary academic information and examination resources.",
+      groups: [
+        ["Academic planning", [
+          "Understand your subjects and assessment requirements for the current session.",
+          "Create a consistent revision plan and practise written answers.",
+          "Follow school instructions for internal assessment and practical work."
+        ]],
+        ["Examination information", [
+          "Check the latest board and school notices for examination schedules.",
+          "Confirm the applicable syllabus and instructions for your session.",
+          "Keep your registration and examination details accurate."
+        ]],
+        ["Next academic year", [
+          "Review your academic progress and identify topics that need attention.",
+          "Keep important academic records organised.",
+          "Verify board-related procedures through official notices."
+        ]]
+      ]
+    },
+    "12": {
+      title: "Class 12th",
+      intro: "A quick guide to senior-secondary examinations, results and future academic planning.",
+      groups: [
+        ["Examination preparation", [
+          "Use the latest official syllabus and examination instructions.",
+          "Practise examination-style questions from reliable sources where available.",
+          "Plan revision time across subjects and review practical requirements."
+        ]],
+        ["Results and documents", [
+          "Check result announcements through the official board website.",
+          "Verify marks and personal details displayed in the result record.",
+          "Follow official instructions for certificates or post-result applications."
+        ]],
+        ["Planning after Class 12th", [
+          "Compare course options based on eligibility, interests and future goals.",
+          "Confirm admission dates and requirements directly with institutions.",
+          "Keep academic documents ready for applications."
+        ]]
+      ]
+    }
   };
-  document.getElementById("modalDescription").textContent = descriptions[className] || "Examination resources.";
-  document.getElementById("classModal").classList.add("show");
-}
 
-function closeModal() {
-  document.getElementById("classModal").classList.remove("show");
-}
+  const $ = (selector, root) => (root || document).querySelector(selector);
+  const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
+  const ui = {
+    menu: $("#mobileMenu"),
+    menuToggle: $("#menuToggle"),
+    search: $("#siteSearch"),
+    searchForm: $("#searchForm"),
+    resourceGrid: $("#resourceGrid"),
+    resourceCount: $("#resourceCount"),
+    savedList: $("#savedList"),
+    savedCount: $("#savedCount"),
+    dialog: $("#classDialog"),
+    dialogTitle: $("#dialogTitle"),
+    dialogBody: $("#dialogBody"),
+    dialogClose: $("#dialogClose"),
+    toast: $("#toast"),
+    backTop: $("#backTop")
+  };
 
-document.getElementById("classModal").addEventListener("click",event=>{
-  if(event.target.id==="classModal") closeModal();
-});
+  let toastTimer = 0;
+  let currentFilter = "all";
+  let lastFocus = null;
 
-function openExternal(url) {
-  if (!url || !/^https:\/\//i.test(url)) {
-    showToast("This link is unavailable.");
-    return;
-  }
-  window.open(url,"_blank","noopener,noreferrer");
-}
-
-/* Saved resources */
-const STORAGE_KEY = "jkbose_results_saved_v1";
-
-function getSaved() {
-  try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(data) ? data : [];
-  } catch(e) {
-    return [];
-  }
-}
-
-function toggleSave(title,id) {
-  const saved = getSaved();
-  const exists = saved.some(item=>item.id===id);
-  const updated = exists
-    ? saved.filter(item=>item.id!==id)
-    : [...saved,{title,id}];
-
-  try {
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(updated));
-    showToast(exists ? "Removed from saved resources" : "Resource saved on this device");
-  } catch(e) {
-    showToast("Local saving is unavailable in this browser.");
+  function parseJSON(value, fallback) {
+    try {
+      return JSON.parse(value);
+    } catch (error) {
+      return fallback;
+    }
   }
 
-  renderSaved();
-}
-
-function toggleSaveFromModal() {
-  const id = "class" + currentClass.replace("th","");
-  toggleSave("Class " + currentClass,id);
-}
-
-function renderSaved() {
-  const container = document.getElementById("savedList");
-  const saved = getSaved();
-
-  if (!saved.length) {
-    container.innerHTML = `
-      <div class="empty-card">
-        <i class="fa-regular fa-bookmark"></i>
-        <h3>No saved resources yet</h3>
-        <p>Save your frequently used class resources to find them here quickly.</p>
-      </div>`;
-    return;
+  function getSaved() {
+    const value = parseJSON(localStorage.getItem(STORAGE_KEY) || "[]", []);
+    if (!Array.isArray(value)) return [];
+    return value.filter(item =>
+      item &&
+      typeof item.name === "string" &&
+      typeof item.url === "string"
+    );
   }
 
-  container.replaceChildren();
-
-  saved.forEach(item=>{
-    const row = document.createElement("div");
-    row.className = "result-option";
-
-    const icon = document.createElement("div");
-    icon.className = "class-icon c-blue";
-    icon.innerHTML = '<i class="fa-solid fa-bookmark"></i>';
-
-    const details = document.createElement("div");
-    details.className = "result-option-text";
-
-    const title = document.createElement("strong");
-    title.textContent = item.title;
-
-    const subtitle = document.createElement("small");
-    subtitle.textContent = "Saved on this device";
-
-    details.append(title,subtitle);
-
-    const remove = document.createElement("button");
-    remove.className = "open-link";
-    remove.setAttribute("aria-label","Remove saved resource");
-    remove.innerHTML = '<i class="fa-solid fa-trash"></i>';
-    remove.addEventListener("click",()=>toggleSave(item.title,item.id));
-
-    row.append(icon,details,remove);
-    container.append(row);
-  });
-}
-
-/* Search */
-function performSearch() {
-  const query = document.getElementById("mainSearch").value.trim().toLowerCase();
-
-  if (!query) {
-    showToast("Enter a class or resource to search.");
-    return;
+  function storeSaved(items) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      return true;
+    } catch (error) {
+      notify("Your browser could not save this resource. Check storage settings.");
+      return false;
+    }
   }
 
-  const matches = [...document.querySelectorAll(".searchable")].filter(item=>{
-    const content = (item.innerText + " " + (item.dataset.keywords || "")).toLowerCase();
-    return content.includes(query);
-  });
+  function notify(message) {
+    ui.toast.textContent = message;
+    ui.toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => ui.toast.classList.remove("show"), 2500);
+  }
 
-  if (matches.length) {
-    showScreen("home");
-    matches[0].scrollIntoView({behavior:"smooth",block:"center"});
-    showToast(matches.length + " matching resource(s) found.");
+  const SCREEN_ALIASES = {
+    home: "home", features: "home", search: "home",
+    classes: "classes", updates: "updates",
+    exams: "resources", guidance: "resources", services: "resources",
+    resources: "resources", saved: "resources",
+    contact: "more", about: "more"
+  };
+
+  function goTo(id) {
+    const screenName = SCREEN_ALIASES[id] || id;
+    const screen = document.querySelector('[data-app-screen="' + screenName + '"]');
+    if (!screen) {
+      notify("That section is not available.");
+      return;
+    }
+    $$("[data-app-screen]").forEach(item => {
+      const active = item === screen;
+      item.hidden = !active;
+      item.classList.toggle("screen-active", active);
+    });
+    document.body.dataset.activeScreen = screenName;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    ui.menu.classList.remove("open");
+    ui.menuToggle.setAttribute("aria-expanded", "false");
+    ui.menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    setActiveNav(screenName);
+    if (screenName === "resources") {
+      renderSaved();
+      refreshBookmarkButtons();
+    }
+  }
+
+  function setActiveNav(id) {
+    const activeScreen = SCREEN_ALIASES[id] || id;
+    $$("[data-go]").forEach(button => {
+      const buttonScreen = SCREEN_ALIASES[button.getAttribute("data-go")] || button.getAttribute("data-go");
+      button.classList.toggle("active", buttonScreen === activeScreen);
+    });
+  }
+
+  function buildAppScreens() {
+    const main = $("main");
+    if (!main || main.dataset.screensReady === "true") return;
+    const children = Array.from(main.children);
+    const groups = {
+      home: ["home", "search", null, "features"],
+      classes: ["classes"],
+      updates: ["updates"],
+      resources: ["exams", "guidance", "services", "resources", "saved"],
+      more: ["contact", "about"]
+    };
+    const screenNodes = {};
+    const findNode = key => {
+      if (key === "search") return $("#search");
+      if (key === null) return Array.from(main.children).find(node =>
+        node.tagName === "SECTION" && !node.id && node.querySelector("#overviewHeading")
+      );
+      return document.getElementById(key);
+    };
+    Object.entries(groups).forEach(([name, keys]) => {
+      const screen = document.createElement("div");
+      screen.className = "app-screen";
+      screen.dataset.appScreen = name;
+      screen.hidden = true;
+      keys.forEach(key => {
+        const node = findNode(key);
+        if (node && !screen.contains(node)) screen.appendChild(node);
+      });
+      main.appendChild(screen);
+      screenNodes[name] = screen;
+    });
+    main.dataset.screensReady = "true";
+    // The desktop website header and footer are replaced by compact in-app navigation.
+    const footer = $(".footer");
+    if (footer) screenNodes.more.appendChild(footer);
+    goTo("home");
+  }
+
+  function openClassDialog(classNumber) {
+    const data = classData[classNumber];
+    if (!data) return;
+
+    lastFocus = document.activeElement;
+    ui.dialogTitle.textContent = data.title;
+    const fragment = document.createDocumentFragment();
+
+    const intro = document.createElement("p");
+    intro.textContent = data.intro;
+    fragment.appendChild(intro);
+
+    data.groups.forEach(([headingText, points]) => {
+      const heading = document.createElement("h3");
+      heading.textContent = headingText;
+      fragment.appendChild(heading);
+
+      const list = document.createElement("ul");
+      points.forEach(point => {
+        const item = document.createElement("li");
+        item.textContent = point;
+        list.appendChild(item);
+      });
+      fragment.appendChild(list);
+    });
+
+    const officialHeading = document.createElement("h3");
+    officialHeading.textContent = "Official information";
+    fragment.appendChild(officialHeading);
+
+    const officialCopy = document.createElement("p");
+    officialCopy.textContent = "For current schedules, notifications, results and formal procedures, verify the latest information on the JKBOSE website.";
+    fragment.appendChild(officialCopy);
+
+    const link = document.createElement("a");
+    link.className = "dialog-link";
+    link.href = OFFICIAL_URL;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.innerHTML = '<span>Open official JKBOSE website</span><i class="fa-solid fa-arrow-up-right-from-square"></i>';
+    fragment.appendChild(link);
+
+    ui.dialogBody.replaceChildren(fragment);
+    ui.dialog.classList.add("open");
+    document.body.classList.add("dialog-open");
+    ui.dialogClose.focus();
+  }
+
+  function closeClassDialog() {
+    ui.dialog.classList.remove("open");
+    document.body.classList.remove("dialog-open");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  function updateResourceCount() {
+    const count = $$(".resource", ui.resourceGrid).filter(card => !card.hidden).length;
+    ui.resourceCount.textContent = count + (count === 1 ? " resource" : " resources");
+  }
+
+  function filterResources() {
+    const query = ui.search.value.trim().toLowerCase();
+    const cards = $$(".resource", ui.resourceGrid);
+    let visible = 0;
+
+    cards.forEach(card => {
+      const categoryMatch = currentFilter === "all" || card.dataset.category === currentFilter;
+      const text = (card.dataset.title + " " + card.textContent).toLowerCase();
+      const queryMatch = !query || text.includes(query);
+      card.hidden = !(categoryMatch && queryMatch);
+      if (!card.hidden) visible += 1;
+    });
+
+    let empty = $(".empty-filter", ui.resourceGrid);
+    if (visible === 0 && !empty) {
+      empty = document.createElement("div");
+      empty.className = "empty empty-filter";
+      empty.textContent = "No matching resources were found. Try another search or filter.";
+      ui.resourceGrid.appendChild(empty);
+    } else if (visible > 0 && empty) {
+      empty.remove();
+    }
+    updateResourceCount();
+  }
+
+  function chooseFilter(value) {
+    currentFilter = value;
+    $$("[data-filter]").forEach(button => {
+      button.classList.toggle("active", button.dataset.filter === value);
+    });
+    filterResources();
+  }
+
+  function renderSaved() {
+    const items = getSaved();
+    ui.savedCount.textContent = items.length + " saved";
+    ui.savedList.replaceChildren();
+
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "You have not saved any resources yet. Use the bookmark icon in the resource library.";
+      ui.savedList.appendChild(empty);
+      return;
+    }
+
+    items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "saved-row";
+
+      const copy = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = item.name;
+      const address = document.createElement("span");
+      address.textContent = item.url;
+      copy.append(title, address);
+
+      const actions = document.createElement("div");
+      actions.className = "saved-row-actions";
+
+      const open = document.createElement("a");
+      open.href = item.url;
+      open.textContent = "Open";
+      if (/^https?:\/\//i.test(item.url)) {
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+      }
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.dataset.removeSaved = item.name;
+      remove.textContent = "Remove";
+
+      actions.append(open, remove);
+      row.append(copy, actions);
+      ui.savedList.appendChild(row);
+    });
+  }
+
+  function refreshBookmarkButtons() {
+    const saved = getSaved();
+    $$("[data-save]").forEach(button => {
+      const exists = saved.some(item =>
+        item.name === button.dataset.save &&
+        item.url === button.dataset.url
+      );
+      button.classList.toggle("saved", exists);
+      button.innerHTML = exists
+        ? '<i class="fa-solid fa-bookmark"></i>'
+        : '<i class="fa-regular fa-bookmark"></i>';
+    });
+  }
+
+  function toggleSaved(button) {
+    const name = button.dataset.save;
+    const url = button.dataset.url;
+    const items = getSaved();
+    const index = items.findIndex(item => item.name === name && item.url === url);
+
+    if (index >= 0) {
+      items.splice(index, 1);
+      if (storeSaved(items)) notify("Removed from saved resources.");
+    } else {
+      items.push({ name, url });
+      if (storeSaved(items)) notify("Resource saved on this device.");
+    }
+
+    renderSaved();
+    refreshBookmarkButtons();
+  }
+
+  function searchPage(query) {
+    const term = query.trim().toLowerCase();
+    if (!term) {
+      notify("Enter a word or topic to search.");
+      ui.search.focus();
+      return;
+    }
+
+    const selectors = ".feature-card,.class-card,.exam-card,.guidance-card,.service,.resource";
+    const matches = $$(selectors).filter(item => item.textContent.toLowerCase().includes(term));
+
+    if (!matches.length) {
+      notify("No matching section found. Try another keyword.");
+      return;
+    }
+
+    const first = matches[0];
+    const section = first.closest("section");
+    if (section && section.id) goTo(section.id);
+    else first.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    first.style.outline = "2px solid rgba(49,133,245,.6)";
+    first.style.outlineOffset = "4px";
+    window.setTimeout(() => {
+      first.style.outline = "";
+      first.style.outlineOffset = "";
+    }, 1600);
+
+    notify(matches.length + (matches.length === 1 ? " matching item found." : " matching items found."));
+  }
+
+  function initialiseReveal() {
+    const items = $$(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(item => item.classList.add("visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, activeObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          activeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -20px 0px" });
+
+    items.forEach(item => observer.observe(item));
+  }
+
+  function initialiseSectionTracking() {
+    if (!("IntersectionObserver" in window)) return;
+    const ids = ["home", "classes", "updates", "exams", "guidance", "resources", "saved", "contact"];
+    const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      const active = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (active) setActiveNav(active.target.id);
+    }, { rootMargin: "-24% 0px -62% 0px", threshold: [.05, .2, .4] });
+    sections.forEach(section => observer.observe(section));
+  }
+
+  function handleNavigation(event) {
+    const button = event.target.closest("[data-go]");
+    if (!button) return;
+    event.preventDefault();
+    goTo(button.dataset.go);
+  }
+
+  function bindEvents() {
+    document.addEventListener("click", event => {
+      const navigation = event.target.closest("[data-go]");
+      if (navigation) {
+        handleNavigation(event);
+        return;
+      }
+
+      const internalLink = event.target.closest('a[href^="#"]');
+      if (internalLink) {
+        const destination = decodeURIComponent(internalLink.getAttribute("href").slice(1));
+        if (destination && document.getElementById(destination)) {
+          event.preventDefault();
+          goTo(destination);
+          return;
+        }
+      }
+
+      const classButton = event.target.closest("[data-class]");
+      if (classButton) {
+        openClassDialog(classButton.dataset.class);
+        return;
+      }
+
+      const saveButton = event.target.closest("[data-save]");
+      if (saveButton) {
+        toggleSaved(saveButton);
+        return;
+      }
+
+      const removeButton = event.target.closest("[data-remove-saved]");
+      if (removeButton) {
+        const name = removeButton.dataset.removeSaved;
+        const updated = getSaved().filter(item => item.name !== name);
+        if (storeSaved(updated)) {
+          renderSaved();
+          refreshBookmarkButtons();
+          notify("Saved resource removed.");
+        }
+      }
+    });
+
+    $$("[data-filter]").forEach(button => {
+      button.addEventListener("click", () => chooseFilter(button.dataset.filter));
+    });
+
+    ui.menuToggle.addEventListener("click", () => {
+      const open = ui.menu.classList.toggle("open");
+      ui.menuToggle.setAttribute("aria-expanded", String(open));
+      ui.menuToggle.innerHTML = open
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    ui.searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      searchPage(ui.search.value);
+    });
+
+    ui.search.addEventListener("input", filterResources);
+
+    $("#searchJump").addEventListener("click", () => {
+      goTo("search");
+      window.setTimeout(() => ui.search.focus(), 300);
+    });
+
+    ui.dialogClose.addEventListener("click", closeClassDialog);
+
+    ui.dialog.addEventListener("click", event => {
+      if (event.target === ui.dialog) closeClassDialog();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && ui.dialog.classList.contains("open")) {
+        closeClassDialog();
+      }
+    });
+
+    ui.backTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      ui.backTop.classList.toggle("visible", window.scrollY > 480);
+    }, { passive: true });
+
+    window.addEventListener("storage", event => {
+      if (event.key === STORAGE_KEY) {
+        renderSaved();
+        refreshBookmarkButtons();
+      }
+    });
+  }
+
+  function initialise() {
+    buildAppScreens();
+    bindEvents();
+    initialiseReveal();
+    initialiseSectionTracking();
+    renderSaved();
+    refreshBookmarkButtons();
+    updateResourceCount();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialise, { once: true });
   } else {
-    showToast("No matching home resources. Try 10th, 11th, 12th or syllabus.");
+    initialise();
   }
-}
-
-document.getElementById("mainSearch").addEventListener("keydown",event=>{
-  if(event.key==="Enter") performSearch();
-});
-
-/* FAQ */
-function toggleFaq(button) {
-  const item = button.closest(".faq-item");
-  const wasOpen = item.classList.contains("open");
-
-  document.querySelectorAll(".faq-item").forEach(element=>{
-    element.classList.remove("open");
-  });
-
-  if (!wasOpen) item.classList.add("open");
-}
-
-/* Toast */
-let toastTimer;
-
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>toast.classList.remove("show"),2400);
-}
-
-/* Back navigation */
-window.addEventListener("hashchange",()=>{
-  const name = location.hash.replace("#","");
-  if(screenNames.includes(name)) showScreen(name);
-});
-
-/* Initial screen */
-renderSaved();
+})();
 </script>
 </body>
 </html>
