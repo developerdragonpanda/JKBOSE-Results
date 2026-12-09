@@ -1,508 +1,323 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Contact Us - JKBOSE Results</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <title>Contact Us | JKBOSE Results</title>
-  <meta name="description" content="Contact KASHMIRI DEVELOPERS for JKBOSE Results application support, technical issues, feedback, suggestions and general enquiries.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html">
-
-  <style>
-    #jkbose-contact {
-      --navy: #102448;
-      --blue: #1765d1;
-      --text: #344054;
-      --muted: #667085;
-      --line: #e5eaf2;
-      --soft: #f5f8fc;
-
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: #fff;
-      color: var(--text);
-      line-height: 1.7;
-      width: 100%;
-      overflow-wrap: anywhere;
-      box-sizing: border-box;
-    }
-
-    #jkbose-contact * {
-      box-sizing: border-box;
-    }
-
-    #jkbose-contact .container {
-      width: min(100% - 32px, 940px);
-      margin: auto;
-      padding: 42px 0 55px;
-    }
-
-    #jkbose-contact .hero {
-      padding: 38px 30px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: linear-gradient(135deg, #f3f8ff, #ffffff);
-      margin-bottom: 25px;
-    }
-
-    #jkbose-contact .eyebrow {
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      display: inline-block;
-      margin-bottom: 12px;
-    }
-
-    #jkbose-contact h1 {
-      color: var(--navy);
-      font-size: clamp(32px, 5vw, 45px);
-      line-height: 1.2;
-      letter-spacing: -1.3px;
-      margin: 0 0 14px;
-    }
-
-    #jkbose-contact .hero p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 680px;
-      margin: 0;
-    }
-
-    #jkbose-contact .contact-grid {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    #jkbose-contact .panel {
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      padding: 24px;
-      background: #fff;
-    }
-
-    #jkbose-contact h2 {
-      color: var(--navy);
-      font-size: 19px;
-      margin: 0 0 12px;
-      line-height: 1.4;
-    }
-
-    #jkbose-contact .panel-description {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 20px;
-    }
-
-    #jkbose-contact .contact-item {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    #jkbose-contact .contact-item:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    #jkbose-contact .contact-label {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 750;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    #jkbose-contact .contact-value {
-      color: var(--navy);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    #jkbose-contact a {
-      color: var(--blue);
-      text-decoration: none;
-      font-weight: 650;
-    }
-
-    #jkbose-contact a:hover {
-      text-decoration: underline;
-    }
-
-    #jkbose-contact .form-group {
-      margin-bottom: 16px;
-    }
-
-    #jkbose-contact label {
-      display: block;
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-
-    #jkbose-contact input,
-    #jkbose-contact select,
-    #jkbose-contact textarea {
-      width: 100%;
-      display: block;
-      border: 1px solid #dce3ed;
-      border-radius: 10px;
-      padding: 13px 14px;
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      transition: border-color .2s, box-shadow .2s;
-    }
-
-    #jkbose-contact input:focus,
-    #jkbose-contact select:focus,
-    #jkbose-contact textarea:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(23, 101, 209, .10);
-    }
-
-    #jkbose-contact textarea {
-      min-height: 135px;
-      resize: vertical;
-    }
-
-    #jkbose-contact input::placeholder,
-    #jkbose-contact textarea::placeholder {
-      color: #98a2b3;
-    }
-
-    #jkbose-contact .submit-btn {
-      width: 100%;
-      border: 0;
-      border-radius: 10px;
-      padding: 14px 18px;
-      color: #fff;
-      background: var(--blue);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 750;
-      cursor: pointer;
-      transition: background .2s, transform .2s;
-    }
-
-    #jkbose-contact .submit-btn:hover {
-      background: #1054b5;
-      transform: translateY(-1px);
-    }
-
-    #jkbose-contact .privacy-note {
-      font-size: 11px;
-      line-height: 1.6;
-      color: var(--muted);
-      margin-top: 13px;
-    }
-
-    #jkbose-contact .notice {
-      padding: 17px 19px;
-      border: 1px solid #dce8fb;
-      background: #f4f8ff;
-      border-radius: 12px;
-      font-size: 13px;
-      margin-top: 22px;
-    }
-
-    #jkbose-contact .developer-section {
-      margin-top: 23px;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--soft);
-    }
-
-    #jkbose-contact .developer-section p {
-      font-size: 13px;
-      margin: 6px 0;
-    }
-
-    #jkbose-contact .developer-name {
-      font-size: 20px;
-      color: var(--navy);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    #jkbose-contact .footer {
-      border-top: 1px solid var(--line);
-      margin-top: 32px;
-      padding-top: 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    #jkbose-contact .footer a {
-      margin: 0 8px;
-    }
-
-    @media(max-width: 700px) {
-      #jkbose-contact .container {
-        width: min(100% - 24px, 940px);
-        padding-top: 22px;
-      }
-
-      #jkbose-contact .hero {
-        padding: 27px 20px;
-        border-radius: 15px;
-      }
-
-      #jkbose-contact .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      #jkbose-contact .panel {
-        padding: 20px;
-      }
-    }
-  </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
+<body class="bg-stone-100 text-slate-800 font-sans antialiased selection:bg-slate-900 selection:text-white">
 
-<body>
-<main id="jkbose-contact">
-  <div class="container">
+    <!-- Mobile App Shell -->
+    <div class="max-w-md mx-auto min-h-screen bg-[#f7f8fa] shadow-xl border-x border-slate-200/70 pb-12 relative">
 
-    <header class="hero">
-      <span class="eyebrow">We're Here to Help</span>
-      <h1>Contact Us</h1>
-      <p>
-        Have a question, suggestion, technical issue, or feedback
-        about JKBOSE Results? Get in touch with KASHMIRI DEVELOPERS.
-        We welcome genuine enquiries and feedback from our users.
-      </p>
-    </header>
+        <!-- Sticky Top App Bar -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3.5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" aria-label="Back to Home" class="w-10 h-10 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-800 flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </a>
+                    <div>
+                        <h1 class="font-display font-extrabold text-[17px] text-slate-900 tracking-tight leading-none">Contact Us</h1>
+                        <p class="text-[11px] font-medium text-slate-500 mt-1">JKBOSE Results • Support &amp; Inquiries</p>
+                    </div>
+                </div>
 
-    <div class="contact-grid">
+                <button onclick="toggleDrawer()" aria-label="Open Navigation Menu" class="w-10 h-10 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-800 flex items-center justify-center transition">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </header>
 
-      <!-- CONTACT INFORMATION -->
-      <section class="panel">
-        <h2>Get in Touch</h2>
-        <p class="panel-description">
-          Reach the development team using the contact details below.
-        </p>
+        <!-- Main Viewport -->
+        <main class="px-4 pt-4 space-y-4">
 
-        <div class="contact-item">
-          <span class="contact-label">Email Support</span>
-          <div class="contact-value">
-            <a href="mailto:contact@kashmiridevelopers.in">
-              contact@kashmiridevelopers.in
-            </a>
-          </div>
+            <!-- Contact Hero Card -->
+            <section class="bg-slate-900 text-white rounded-3xl p-5 shadow-sm">
+                <div class="inline-flex items-center space-x-1.5 bg-white/10 border border-white/10 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-wide text-sky-300 uppercase mb-3">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Developer Support</span>
+                </div>
+                <h2 class="font-display font-bold text-xl leading-snug">
+                    Contact KASHMIRI DEVELOPERS
+                </h2>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    Reach out for app feedback, bug reports, guide suggestions, or privacy and policy questions regarding <strong class="text-white">JKBOSE Results</strong>.
+                </p>
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+                    <span>Support Email:</span>
+                    <a href="mailto:contact@kashmiridevelopers.in" class="font-semibold text-sky-300 underline">contact@kashmiridevelopers.in</a>
+                </div>
+            </section>
+
+            <!-- Direct Contact Details Card -->
+            <section class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-3">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-headset text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900">Direct Contact Channels</h3>
+                        <p class="text-[11px] text-slate-500">Official communication details for this application</p>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 text-[11px]">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 font-medium">Organization</span>
+                        <span class="font-bold text-slate-900">KASHMIRI DEVELOPERS</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 font-medium">Email Address</span>
+                        <a href="mailto:contact@kashmiridevelopers.in" class="font-bold text-sky-700 underline">contact@kashmiridevelopers.in</a>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 font-medium">Typical Response</span>
+                        <span class="font-semibold text-slate-800">Within 2–3 Business Days</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <a href="mailto:contact@kashmiridevelopers.in?subject=JKBOSE%20Results%20App%20Support" class="py-2.5 px-3 rounded-xl bg-slate-900 active:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center space-x-1.5 transition">
+                        <i class="fa-solid fa-paper-plane text-[11px] text-sky-400"></i>
+                        <span>Send Email</span>
+                    </a>
+                    <button onclick="copySupportEmail()" class="py-2.5 px-3 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-900 border border-slate-200 text-xs font-semibold flex items-center justify-center space-x-1.5 transition">
+                        <i class="fa-regular fa-copy text-[11px] text-slate-600"></i>
+                        <span>Copy Email</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Interactive Message Composer (Opens Mail Client Locally) -->
+            <section class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-3.5">
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900">Compose a Support Message</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Prepares your message to send via your email app</p>
+                </div>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-3 text-xs">
+                    <div>
+                        <label for="senderName" class="block text-[11px] font-semibold text-slate-700 mb-1">Your Name</label>
+                        <input type="text" id="senderName" required placeholder="Enter your name" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none text-xs font-medium transition">
+                    </div>
+
+                    <div>
+                        <label for="topicSelect" class="block text-[11px] font-semibold text-slate-700 mb-1">Inquiry Topic</label>
+                        <select id="topicSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none text-xs font-medium bg-white transition">
+                            <option value="App Feedback & Suggestions">App Feedback &amp; Suggestions</option>
+                            <option value="Bug Report or Display Issue">Bug Report or Display Issue</option>
+                            <option value="Privacy Policy & Legal Inquiry">Privacy Policy &amp; Legal Inquiry</option>
+                            <option value="Academic Guide Update Request">Academic Guide Update Request</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="messageBody" class="block text-[11px] font-semibold text-slate-700 mb-1">Message</label>
+                        <textarea id="messageBody" rows="4" required placeholder="Write your message clearly..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none text-xs font-medium transition"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-slate-900 active:bg-slate-800 text-white font-semibold text-xs py-3 rounded-xl transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-envelope-open-text text-sky-400"></i>
+                        <span>Open in Email Client</span>
+                    </button>
+                </form>
+
+                <div id="formStatusBox" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] leading-relaxed">
+                    Your email draft has been prepared for <span class="font-bold">contact@kashmiridevelopers.in</span>. If your mail app did not open automatically, you can email us directly using the address above.
+                </div>
+            </section>
+
+            <!-- Important Note Regarding Official Board Inquiries -->
+            <article class="bg-white rounded-3xl p-5 border border-slate-200/85 shadow-2xs space-y-3 text-xs text-slate-600 leading-relaxed">
+                <h3 class="font-display font-bold text-sm text-slate-900 flex items-center space-x-2">
+                    <i class="fa-solid fa-circle-info text-amber-600"></i>
+                    <span>Official JKBOSE Result &amp; Marks Queries</span>
+                </h3>
+                <p>
+                    <strong>KASHMIRI DEVELOPERS</strong> is an independent application developer and does not have access to student roll numbers, marks sheets, re-evaluation status, or official board records.
+                </p>
+                <p>
+                    For official examination results, gazettes, certificates, and board notifications, please visit the official Jammu &amp; Kashmir Board of School Education website at <a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 underline">https://jkbose.jk.gov.in/</a>.
+                </p>
+            </article>
+
+            <!-- Footer Navigation -->
+            <footer class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-3.5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900">All App Pages</h3>
+                        <p class="text-[11px] text-slate-500">JKBOSE Results Documentation</p>
+                    </div>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" class="text-[11px] font-semibold text-slate-900 bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg flex items-center space-x-1">
+                        <i class="fa-solid fa-house text-[10px]"></i>
+                        <span>Home</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-[11px] font-medium">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-circle-info text-slate-500 w-3.5 text-center"></i>
+                        <span>About Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-900 text-white font-semibold">
+                        <i class="fa-solid fa-envelope text-sky-400 w-3.5 text-center"></i>
+                        <span>Contact Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-circle-exclamation text-slate-500 w-3.5 text-center"></i>
+                        <span>Disclaimer</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-shield-halved text-slate-500 w-3.5 text-center"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html" class="col-span-2 flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-file-contract text-slate-500 w-3.5 text-center"></i>
+                        <span>Terms &amp; Conditions</span>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+
+        <!-- Toast Feedback -->
+        <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-xs w-[88%] bg-slate-900 text-white text-[11px] font-medium px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm shrink-0"></i>
+            <span id="toastText">Copied to clipboard</span>
         </div>
 
-        <div class="contact-item">
-          <span class="contact-label">Developer Website</span>
-          <div class="contact-value">
-            <a href="https://kashmiridevelopers.in/" target="_blank" rel="noopener noreferrer">
-              kashmiridevelopers.in
-            </a>
-          </div>
-        </div>
+        <!-- Slide-Over App Drawer Menu -->
+        <div id="drawerOverlay" onclick="toggleDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-2xs z-50 hidden transition-opacity"></div>
+        <aside id="appDrawer" class="fixed top-0 right-0 h-full w-72 max-w-[82vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between">
+            <div>
+                <div class="p-5 bg-slate-900 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-base text-sky-400"></i>
+                        </div>
+                        <button onclick="toggleDrawer()" aria-label="Close Menu" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+                    <h2 class="font-display font-bold text-base">JKBOSE Results</h2>
+                    <p class="text-[11px] text-slate-400 mt-0.5">By KASHMIRI DEVELOPERS</p>
+                </div>
 
-        <div class="contact-item">
-          <span class="contact-label">Developer</span>
-          <div class="contact-value">KASHMIRI DEVELOPERS</div>
-        </div>
+                <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-190px)]">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-house w-4 text-center text-slate-500"></i>
+                        <span>Home Screen</span>
+                    </a>
 
-        <div class="contact-item">
-          <span class="contact-label">Location</span>
-          <div class="contact-value">
-            Srinagar, Jammu and Kashmir, India
-          </div>
-        </div>
+                    <div class="my-2 border-t border-slate-100"></div>
+                    <p class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Legal &amp; Support Pages</p>
 
-        <div class="contact-item">
-          <span class="contact-label">Application</span>
-          <div class="contact-value">JKBOSE Results</div>
-        </div>
-      </section>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-circle-info w-4 text-center text-slate-500"></i>
+                        <span>About Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-slate-100 text-slate-900 font-bold text-xs transition">
+                        <i class="fa-solid fa-envelope w-4 text-center text-sky-600"></i>
+                        <span>Contact Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-circle-exclamation w-4 text-center text-slate-500"></i>
+                        <span>Disclaimer</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-shield-halved w-4 text-center text-slate-500"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-file-contract w-4 text-center text-slate-500"></i>
+                        <span>Terms &amp; Conditions</span>
+                    </a>
+                </nav>
+            </div>
 
-      <!-- CONTACT FORM -->
-      <section class="panel">
-        <h2>Send Us a Message</h2>
-        <p class="panel-description">
-          Complete the form below to prepare an email for our
-          development team.
-        </p>
-
-        <form id="jkbose-contact-form">
-
-          <div class="form-group">
-            <label for="jkbose-name">Your Name</label>
-            <input
-              type="text"
-              id="jkbose-name"
-              name="name"
-              placeholder="Enter your name"
-              maxlength="100"
-              autocomplete="name"
-              required>
-          </div>
-
-          <div class="form-group">
-            <label for="jkbose-email">Email Address</label>
-            <input
-              type="email"
-              id="jkbose-email"
-              name="email"
-              placeholder="Enter your email address"
-              maxlength="150"
-              autocomplete="email"
-              required>
-          </div>
-
-          <div class="form-group">
-            <label for="jkbose-subject">Enquiry Type</label>
-            <select id="jkbose-subject" name="subject" required>
-              <option value="">Select an enquiry type</option>
-              <option value="Application Support">Application Support</option>
-              <option value="Technical Issue">Technical Issue</option>
-              <option value="Result Information">Result Information</option>
-              <option value="Feedback">Feedback</option>
-              <option value="Suggestion">Suggestion</option>
-              <option value="Privacy Concern">Privacy Concern</option>
-              <option value="Other Enquiry">Other Enquiry</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="jkbose-message">Your Message</label>
-            <textarea
-              id="jkbose-message"
-              name="message"
-              placeholder="Describe your question or concern..."
-              maxlength="4000"
-              required></textarea>
-          </div>
-
-          <button type="submit" class="submit-btn">
-            Prepare Email
-          </button>
-
-          <p class="privacy-note">
-            Your form information is used to prepare an email in your
-            email application. This page does not directly submit or
-            store your message on a server. Review our
-            <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
-              Privacy Policy
-            </a>.
-          </p>
-
-        </form>
-      </section>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 text-center">
+                <p class="text-[10px] text-slate-500 font-medium">&copy; 2026 KASHMIRI DEVELOPERS</p>
+            </div>
+        </aside>
 
     </div>
 
-    <div class="notice">
-      <strong>Important examination-related information:</strong>
-      JKBOSE Results is an independent educational application.
-      For official examination decisions, corrections, marksheet
-      issues, or verification of results, please contact the
-      relevant authority through its official website:
-      <a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">
-        jkbose.jk.gov.in
-      </a>.
-      We cannot officially modify or correct examination records.
-    </div>
+    <script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('appDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
 
-    <section class="developer-section">
-      <div class="developer-name">KASHMIRI DEVELOPERS</div>
-      <p>
-        Independent development of websites, mobile applications,
-        web applications, and digital technology services.
-      </p>
-      <p>
-        <strong>Email:</strong>
-        <a href="mailto:contact@kashmiridevelopers.in">
-          contact@kashmiridevelopers.in
-        </a>
-      </p>
-      <p>
-        <strong>Website:</strong>
-        <a href="https://kashmiridevelopers.in/" target="_blank" rel="noopener noreferrer">
-          https://kashmiridevelopers.in/
-        </a>
-      </p>
-    </section>
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
 
-    <footer class="footer">
-      <p>JKBOSE Results · Developed by KASHMIRI DEVELOPERS</p>
-      <p>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/">
-          Home
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html">
-          About Us
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
-          Privacy Policy
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html">
-          Disclaimer
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html">
-          Terms
-        </a>
-      </p>
-    </footer>
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
 
-  </div>
-</main>
+        function copySupportEmail() {
+            const email = 'contact@kashmiridevelopers.in';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied contact@kashmiridevelopers.in');
+            } catch (err) {
+                showToast('Email: contact@kashmiridevelopers.in');
+            }
+            document.body.removeChild(tempInput);
+        }
 
-<script>
-(function () {
-  "use strict";
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const topic = document.getElementById('topicSelect').value;
+            const message = document.getElementById('messageBody').value.trim();
 
-  const form = document.getElementById("jkbose-contact-form");
+            const subject = encodeURIComponent(`[JKBOSE Results] ${topic}`);
+            const body = encodeURIComponent(`Name: ${name}\nTopic: ${topic}\n\n${message}`);
+            const mailtoUrl = `mailto:contact@kashmiridevelopers.in?subject=${subject}&body=${body}`;
 
-  if (!form) return;
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    const name = document.getElementById("jkbose-name").value.trim();
-    const email = document.getElementById("jkbose-email").value.trim();
-    const subject = document.getElementById("jkbose-subject").value;
-    const message = document.getElementById("jkbose-message").value.trim();
-
-    if (!name || !email || !subject || !message) return;
-
-    const emailSubject = encodeURIComponent(
-      "[JKBOSE Results] " + subject
-    );
-
-    const emailBody = encodeURIComponent(
-      "Hello KASHMIRI DEVELOPERS,\n\n" +
-      "I am contacting you regarding JKBOSE Results.\n\n" +
-      "Name: " + name + "\n" +
-      "Email: " + email + "\n" +
-      "Enquiry Type: " + subject + "\n\n" +
-      "Message:\n" + message + "\n\n" +
-      "Regards,\n" + name
-    );
-
-    const mailtoLink =
-      "mailto:contact@kashmiridevelopers.in" +
-      "?subject=" + emailSubject +
-      "&body=" + emailBody;
-
-    window.location.href = mailtoLink;
-  });
-})();
-</script>
-
+            document.getElementById('formStatusBox').classList.remove('hidden');
+            window.location.href = mailtoUrl;
+        }
+    </script>
 </body>
 </html>
