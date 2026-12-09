@@ -1,657 +1,128 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>JKBOSE Results</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="UTF-8">
+  <title>JKBOSE Results 2025</title>
+  <style>
+    html {
+      zoom: 0.75; /* Force zoomed-out desktop-like view on all devices */
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        slate: {
-                            950: '#090d16',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-stone-100 text-slate-800 font-sans antialiased selection:bg-slate-900 selection:text-white">
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9fb;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- Mobile App Shell -->
-    <div class="max-w-md mx-auto min-h-screen bg-[#f7f8fa] shadow-xl border-x border-slate-200/70 pb-24 relative">
+    .container {
+      text-align: center;
+      padding: 40px 20px;
+    }
 
-        <!-- Clean Native Top App Bar -->
-        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3.5">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-xs">
-                        <i class="fa-solid fa-graduation-cap text-base text-sky-400"></i>
-                    </div>
-                    <div>
-                        <h1 class="font-display font-extrabold text-[17px] text-slate-900 tracking-tight leading-none">JKBOSE Results</h1>
-                        <p class="text-[11px] font-medium text-slate-500 mt-1">Jammu &amp; Kashmir Academic Portal</p>
-                    </div>
-                </div>
+    .logo {
+      width: 450px;
+      max-width: 100%;
+      margin-bottom: 30px;
+    }
 
-                <button onclick="toggleDrawer()" aria-label="Open Navigation Menu" class="w-10 h-10 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-800 flex items-center justify-center transition">
-                    <i class="fa-solid fa-bars text-sm"></i>
-                </button>
-            </div>
-        </header>
+    .divider {
+      border-top: 1px solid #ccc;
+      margin: 30px auto;
+      max-width: 1000px;
+    }
 
-        <!-- Main Scrollable Viewport -->
-        <main class="px-4 pt-4 space-y-5">
+    .results-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
 
-            <!-- Session Overview Hero Banner -->
-            <section class="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-5 shadow-sm">
-                <div class="relative z-10">
-                    <div class="inline-flex items-center space-x-1.5 bg-white/10 border border-white/10 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-wide text-sky-300 uppercase mb-3">
-                        <i class="fa-regular fa-calendar-check"></i>
-                        <span>Academic Session 2026–27</span>
-                    </div>
-                    <h2 class="font-display font-bold text-xl leading-snug tracking-tight">
-                        Annual Regular &amp; Bi-Annual Examination Results
-                    </h2>
-                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                        Direct access to Secondary and Higher Secondary result portals for Kashmir Division, Jammu Division, and Ladakh UT.
-                    </p>
-                </div>
-                <!-- Subtle geometric accent -->
-                <div class="absolute -right-8 -bottom-10 w-36 h-36 rounded-full bg-sky-500/15 pointer-events-none"></div>
-                <div class="absolute right-6 -top-8 w-24 h-24 rounded-full bg-indigo-500/15 pointer-events-none"></div>
-            </section>
+    .result-box {
+      background-color: #222;
+      color: #f9c544;
+      padding: 15px 25px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 3px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.3s;
+      flex: 1 1 auto;
+      min-width: 280px;
+      max-width: 100%;
+    }
 
-            <!-- Examination Result Cards Section -->
-            <section id="results-section" class="space-y-3.5">
-                <div class="flex items-center justify-between px-0.5">
-                    <h2 class="font-display font-bold text-base text-slate-900">Examination Portals</h2>
-                    <!-- Division Filter Pills -->
-                    <div class="flex items-center bg-slate-200/70 p-0.5 rounded-lg text-[11px]">
-                        <button onclick="filterDivision('all', this)" class="div-tab px-2.5 py-1 rounded-md bg-white text-slate-900 font-bold shadow-2xs transition">All</button>
-                        <button onclick="filterDivision('kashmir', this)" class="div-tab px-2.5 py-1 rounded-md text-slate-600 font-medium transition">Kashmir</button>
-                        <button onclick="filterDivision('jammu', this)" class="div-tab px-2.5 py-1 rounded-md text-slate-600 font-medium transition">Jammu</button>
-                    </div>
-                </div>
+    .result-box:hover {
+      background-color: #333;
+    }
+  </style>
 
-                <!-- Class 10th Card -->
-                <article data-division="all kashmir jammu" class="result-card bg-white rounded-3xl p-4 border border-slate-200/85 shadow-2xs">
-                    <div class="flex items-start justify-between">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200/80 text-sky-700 font-display font-extrabold text-base flex flex-col items-center justify-center shrink-0">
-                                <span>10th</span>
-                                <span class="text-[8px] font-bold uppercase tracking-wider text-sky-600">SSC</span>
-                            </div>
-                            <div>
-                                <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-700">Secondary School Examination</span>
-                                <h3 class="font-display font-bold text-[15px] text-slate-900 mt-0.5">Class 10th Annual Result</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Soft Zone &amp; Hard Zone Unified Portal</p>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="mt-4">
-                        <button onclick="openResultPortalModal('Class 10th Examination Result', 'https://jkbose.jk.gov.in/')" class="w-full bg-slate-900 active:bg-slate-800 text-white text-xs font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center space-x-2 shadow-2xs">
-                            <i class="fa-solid fa-magnifying-glass text-[11px] text-sky-400"></i>
-                            <span>Check Class 10th Result</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
-                        </button>
+  <div class="container">
+    <img src="https://spirostudy.unaux.com/wp-content/uploads/2026/12/JKBOSE-PRESULTS-ICON-SPLASH.png" alt="JKBOSE Banner" class="logo">
+    <div class="divider"></div>
 
-                        <!-- Result Date Bar -->
-                        <div class="mt-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between text-[11px]">
-                            <span class="text-slate-500 font-medium flex items-center space-x-1.5">
-                                <i class="fa-regular fa-calendar text-sky-600"></i>
-                                <span>Result Date</span>
-                            </span>
-                            <span class="font-bold text-slate-900">15 December 2026</span>
-                        </div>
-                    </div>
-                </article>
+    <div class="results-wrapper">
+   
+ <a href="https://spirostudy.unaux.com/jkbose-result-of-secondary-school-examination-class-10th-session-annual-private-biannual-2025/" class="result-box">
+      Result of Secondary School Examination (Class 10th) - Session Annual Regular Oct-Nov 2026
+      </a>    
 
-                <!-- Class 12th Card -->
-                <article data-division="all kashmir jammu" class="result-card bg-white rounded-3xl p-4 border border-slate-200/85 shadow-2xs">
-                    <div class="flex items-start justify-between">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200/80 text-indigo-700 font-display font-extrabold text-base flex flex-col items-center justify-center shrink-0">
-                                <span>12th</span>
-                                <span class="text-[8px] font-bold uppercase tracking-wider text-indigo-600">HSP-II</span>
-                            </div>
-                            <div>
-                                <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-700">Higher Secondary Part-II</span>
-                                <h3 class="font-display font-bold text-[15px] text-slate-900 mt-0.5">Class 12th Annual Result</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Science, Commerce, Arts &amp; Home Science</p>
-                            </div>
-                        </div>
-                    </div>
+<a href="https://spirostudy.unaux.com/jkbose-result-of-higher-secondary-examination-part-i-class-11th-session-annual-private-biannual-2025/" class="result-box">
+       Result of Higher Secondary Examination Part II (Class 12th) - Session Annual Regular Oct-Nov 2026
+      </a>
 
-                    <div class="mt-4">
-                        <button onclick="openResultPortalModal('Class 12th Higher Secondary Result', 'https://jkbose.jk.gov.in/')" class="w-full bg-indigo-700 active:bg-indigo-800 text-white text-xs font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center space-x-2 shadow-2xs">
-                            <i class="fa-solid fa-magnifying-glass text-[11px] text-indigo-200"></i>
-                            <span>Check Class 12th Result</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
-                        </button>
 
-                        <!-- Result Date Bar -->
-                        <div class="mt-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between text-[11px]">
-                            <span class="text-slate-500 font-medium flex items-center space-x-1.5">
-                                <i class="fa-regular fa-calendar text-indigo-600"></i>
-                                <span>Result Date</span>
-                            </span>
-                            <span class="font-bold text-slate-900">25 December 2026</span>
-                        </div>
-                    </div>
-                </article>
+<a href="https://spirostudy.unaux.com/jkbose-result-of-higher-secondary-examination-part-ii-class-12th-session-annual-private-biannual-2025/" class="result-box">
+        Result of Higher Secondary Examination (Class 12th) - Session Annual Private Biannual 2026
+      </a>
 
-                <!-- Class 11th Card -->
-                <article data-division="all kashmir jammu" class="result-card bg-white rounded-3xl p-4 border border-slate-200/85 shadow-2xs">
-                    <div class="flex items-start justify-between">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 font-display font-extrabold text-base flex flex-col items-center justify-center shrink-0">
-                                <span>11th</span>
-                                <span class="text-[8px] font-bold uppercase tracking-wider text-emerald-600">HSP-I</span>
-                            </div>
-                            <div>
-                                <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">Higher Secondary Part-I</span>
-                                <h3 class="font-display font-bold text-[15px] text-slate-900 mt-0.5">Class 11th Annual Result</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">All Streams • Regular &amp; Private Candidates</p>
-                            </div>
-                        </div>
-                    </div>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-higher-secondary-examination-part-i-class-11th-session-annual-regular-2025/" class="result-box">
+        Result of Higher Secondary Part I (Class 11th) Annual 2025
+      </a>
 
-                    <div class="mt-4">
-                        <button onclick="openResultPortalModal('Class 11th Examination Result', 'https://jkbose.jk.gov.in/')" class="w-full bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center space-x-2 shadow-2xs">
-                            <i class="fa-solid fa-magnifying-glass text-[11px] text-emerald-200"></i>
-                            <span>Check Class 11th Result</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
-                        </button>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-secondary-school-examination-class-10th-session-annual-regular-2025/" class="result-box">
+        Result of Secondary School Examination (Class 10th) Annual Regular 2025
+      </a>
 
-                        <!-- Result Date Bar -->
-                        <div class="mt-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between text-[11px]">
-                            <span class="text-slate-500 font-medium flex items-center space-x-1.5">
-                                <i class="fa-regular fa-calendar text-emerald-600"></i>
-                                <span>Result Date</span>
-                            </span>
-                            <span class="font-bold text-slate-900">10 January 2027</span>
-                        </div>
-                    </div>
-                </article>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-higher-secondary-examination-part-ii-class-12th-session-annual-regular-2025/" class="result-box">
+        Result of Higher Secondary Part II (Class 12th) Annual 2025
+      </a>
 
-                <!-- Re-evaluation, Xerox & Official Notifications Card -->
-                <article data-division="all kashmir jammu" class="result-card bg-white rounded-3xl p-4 border border-slate-200/85 shadow-2xs">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-file-lines text-lg"></i>
-                            </div>
-                            <div>
-                                <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-700">Post-Exam Services</span>
-                                <h3 class="font-display font-bold text-[15px] text-slate-900 mt-0.5">Re-Evaluation, Xerox &amp; Gazette</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Answer Script Photocopy &amp; Revised Results</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-3.5">
-                        <button onclick="openResultPortalModal('JKBOSE Notifications & Re-Evaluation', 'https://jkbose.jk.gov.in/')" class="w-full bg-slate-100 active:bg-slate-200 text-slate-900 border border-slate-200 text-xs font-semibold py-2.5 px-4 rounded-xl transition flex items-center justify-center space-x-2">
-                            <i class="fa-solid fa-folder-open text-[11px] text-slate-600"></i>
-                            <span>Access Board Circulars</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500"></i>
-                        </button>
-                    </div>
-                </article>
-            </section>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-higher-secondary-examination-part-ii-class-12th-session-annual-2024-sos/" class="result-box">
+        Higher Secondary Part II (Class 12th) - Session Annual 2025
+      </a>
 
-            <!-- Interactive Percentage & Division Calculator -->
-            <section id="calculator-section" class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs">
-                <div class="flex items-center space-x-3 mb-4">
-                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-calculator text-sm text-sky-400"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-display font-bold text-base text-slate-900">Percentage &amp; Division Calculator</h2>
-                        <p class="text-[11px] text-slate-500">Calculate aggregate percentage and JKBOSE grade</p>
-                    </div>
-                </div>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-secondary-school-examination-class-10th-session-annual-bi-annual-private-2023-2024-sos/" class="result-box">
+        Result of Secondary School Examination (Class 10th) - Session Annual/Bi-Annual Private 2024
+      </a>
 
-                <div class="grid grid-cols-2 gap-2.5 mb-3">
-                    <div>
-                        <label for="marksObtained" class="block text-[11px] font-semibold text-slate-700 mb-1">Marks Obtained</label>
-                        <input type="number" id="marksObtained" placeholder="e.g. 435" min="0" max="1000" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none text-sm font-semibold transition">
-                    </div>
-                    <div>
-                        <label for="maxMarks" class="block text-[11px] font-semibold text-slate-700 mb-1">Maximum Marks</label>
-                        <select id="maxMarks" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none text-sm font-semibold bg-white transition">
-                            <option value="500" selected>500 (5 Subjects)</option>
-                            <option value="600">600 (6 Subjects)</option>
-                            <option value="750">750 (Vocational)</option>
-                        </select>
-                    </div>
-                </div>
+      <a href="hhttps://jkboseresult.in/jkbose-result-of-higher-secondary-examination-part-i-class-11th-session-annualprivate-bi-annual-2024/" class="result-box">
+        Higher Secondary Part I (Class 11th) - Session Annual(Private)/Bi-Annual-2024
+      </a>
 
-                <button onclick="calculateJKBOSEGrade()" class="w-full bg-slate-900 active:bg-slate-800 text-white font-semibold text-xs py-3 rounded-xl transition flex items-center justify-center space-x-2">
-                    <i class="fa-solid fa-chart-pie text-sky-400"></i>
-                    <span>Compute Aggregate Score</span>
-                </button>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-secondary-school-examination-class-10th-session-annualprivate-bi-annual-2024/" class="result-box">
+        Result of Secondary School Examination (Class 10th) - Session Annual(Private)/Bi-Annual-2024
+      </a>
 
-                <div id="calcResultBox" class="hidden mt-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 grid grid-cols-3 gap-2 text-center">
-                    <div class="p-2 bg-white rounded-xl border border-slate-200/60">
-                        <span class="block text-[10px] text-slate-500 font-medium uppercase">Percentage</span>
-                        <span id="outPercent" class="font-display font-extrabold text-base text-slate-900">0%</span>
-                    </div>
-                    <div class="p-2 bg-white rounded-xl border border-slate-200/60">
-                        <span class="block text-[10px] text-slate-500 font-medium uppercase">Grade</span>
-                        <span id="outGrade" class="font-display font-extrabold text-base text-emerald-700">-</span>
-                    </div>
-                    <div class="p-2 bg-white rounded-xl border border-slate-200/60">
-                        <span class="block text-[10px] text-slate-500 font-medium uppercase">Division</span>
-                        <span id="outDivision" class="font-display font-bold text-[11px] text-slate-800 mt-0.5 block">-</span>
-                    </div>
-                </div>
-            </section>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-higher-secondary-examination-part-ii-class-12th-session-annualprivate-bi-annual-2024/" class="result-box">
+        Higher Secondary Part II (Class 12th) - Session Annual(Private)/Bi-annual-2024
+      </a>
 
-            <!-- Comprehensive JKBOSE Academic Reference & Student Guide -->
-            <section id="guide-section" class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-5">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Academic Reference</span>
-                    <h2 class="font-display font-bold text-base text-slate-900 mt-0.5">JKBOSE Examination Structure &amp; Grading</h2>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                        The Jammu and Kashmir Board of School Education conducts annual regular and bi-annual private examinations across Jammu Division, Kashmir Division, and the Union Territory of Ladakh. Depending on climatic and topographical conditions, institutions are categorized into Soft Zone and Hard Zone schedules.
-                    </p>
-                </div>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-secondary-school-examination-class-11th-session-annual-regular-2024/" class="result-box">
+        Result of Secondary School Examination (Class 11th) - Session Annual Regular 2024
+      </a>
 
-                <!-- Zone Classification -->
-                <div class="space-y-2.5">
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-                        <div class="flex items-center space-x-2 mb-1">
-                            <i class="fa-solid fa-sun text-amber-600 text-xs"></i>
-                            <h3 class="font-bold text-xs text-slate-900">Soft Zone Districts</h3>
-                        </div>
-                        <p class="text-[11px] text-slate-600 leading-relaxed">
-                            Comprises accessible plain areas of Kashmir Valley (Srinagar, Budgam, Ganderbal, Pulwama, Shopian, Kulgam) and Jammu plains (Jammu, Samba, Kathua, Udhampur).
-                        </p>
-                    </div>
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-secondary-school-examination-class-10th-session-annual-regular-2024/" class="result-box">
+        Result of Secondary School Examination (Class 10th) - Session Annual Regular 2024
+      </a>
 
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-                        <div class="flex items-center space-x-2 mb-1">
-                            <i class="fa-solid fa-snowflake text-sky-600 text-xs"></i>
-                            <h3 class="font-bold text-xs text-slate-900">Hard Zone Districts</h3>
-                        </div>
-                        <p class="text-[11px] text-slate-600 leading-relaxed">
-                            Includes snow-bound and remote regions across Kupwara, Bandipora, Baramulla, Anantnag, Kishtwar, Doda, Ramban, Rajouri, Poonch, and Ladakh UT.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Passing Criteria & Minimum Marks -->
-                <div class="p-3.5 rounded-2xl bg-sky-50/60 border border-sky-200/70 space-y-2">
-                    <h3 class="font-display font-bold text-xs text-slate-900 flex items-center space-x-2">
-                        <i class="fa-solid fa-circle-check text-sky-700"></i>
-                        <span>Minimum Qualifying Criteria</span>
-                    </h3>
-                    <ul class="space-y-1.5 text-[11px] text-slate-700 leading-relaxed">
-                        <li class="flex items-start space-x-2">
-                            <span class="font-bold text-slate-900 shrink-0">Class 10th:</span>
-                            <span>Minimum 33% marks required in each of the five compulsory subjects separately in theory and internal assessment.</span>
-                        </li>
-                        <li class="flex items-start space-x-2">
-                            <span class="font-bold text-slate-900 shrink-0">Class 11th &amp; 12th:</span>
-                            <span>Minimum 33% marks in English and 36% aggregate in the remaining four elective subjects, passing theory and practicals independently.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Grading & Division Matrix -->
-                <div>
-                    <h3 class="font-display font-bold text-xs text-slate-900 mb-2">Official Division &amp; Grade Scale</h3>
-                    <div class="overflow-hidden rounded-2xl border border-slate-200">
-                        <table class="w-full text-left border-collapse text-[11px]">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
-                                    <th class="py-2 px-3">Aggregate %</th>
-                                    <th class="py-2 px-3">Grade</th>
-                                    <th class="py-2 px-3">Division Awarded</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 text-slate-600">
-                                <tr>
-                                    <td class="py-2 px-3 font-semibold text-slate-900">75% &amp; Above</td>
-                                    <td class="py-2 px-3 font-bold text-emerald-700">A1</td>
-                                    <td class="py-2 px-3">First Division with Distinction</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2 px-3 font-semibold text-slate-900">60% – 74.9%</td>
-                                    <td class="py-2 px-3 font-bold text-sky-700">A2 / B1</td>
-                                    <td class="py-2 px-3">First Division</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2 px-3 font-semibold text-slate-900">48% – 59.9%</td>
-                                    <td class="py-2 px-3 font-bold text-indigo-700">B2 / C1</td>
-                                    <td class="py-2 px-3">Second Division</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2 px-3 font-semibold text-slate-900">33% – 47.9%</td>
-                                    <td class="py-2 px-3 font-bold text-amber-700">C2 / D</td>
-                                    <td class="py-2 px-3">Third Division (Pass)</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Post-Result Re-evaluation & Xerox Process -->
-                <div>
-                    <h3 class="font-display font-bold text-xs text-slate-900 mb-2">Re-Evaluation &amp; Photocopy Procedure</h3>
-                    <p class="text-[11px] text-slate-600 leading-relaxed">
-                        Candidates dissatisfied with their evaluated scores may apply online through the official board portal (<span class="font-semibold text-slate-800">jkbose.jk.gov.in</span>) within 15 days of result declaration for obtaining scanned photocopies (Xerox) of answer scripts, followed by formal re-evaluation applications as per board norms.
-                    </p>
-                </div>
-
-                <!-- Frequently Asked Questions -->
-                <div class="space-y-2 pt-1">
-                    <h3 class="font-display font-bold text-xs text-slate-900">Student FAQs</h3>
-
-                    <details class="group bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
-                        <summary class="flex items-center justify-between font-semibold text-xs text-slate-800 cursor-pointer list-none">
-                            <span>How can I retrieve my result using my Name?</span>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-[10px] group-open:rotate-180 transition-transform"></i>
-                        </summary>
-                        <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
-                            Open the official result link on <span class="font-semibold">jkbose.jk.gov.in</span>, switch to the "Search by Name" option, enter your full registered name, and verify your parentage and roll number from the displayed list.
-                        </p>
-                    </details>
-
-                    <details class="group bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
-                        <summary class="flex items-center justify-between font-semibold text-xs text-slate-800 cursor-pointer list-none">
-                            <span>What do result abbreviations 'RE', 'F', and 'LO' mean?</span>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-[10px] group-open:rotate-180 transition-transform"></i>
-                        </summary>
-                        <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
-                            <strong>RE</strong> indicates Re-appear in specific subjects; <strong>F</strong> denotes Fail across subjects; <strong>LO</strong> signifies Later On, meaning the result is temporarily withheld for document or eligibility verification.
-                        </p>
-                    </details>
-
-                    <details class="group bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
-                        <summary class="flex items-center justify-between font-semibold text-xs text-slate-800 cursor-pointer list-none">
-                            <span>When are original marks cards issued to schools?</span>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-[10px] group-open:rotate-180 transition-transform"></i>
-                        </summary>
-                        <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
-                            Original Marks Cards and Migration/Discharge Certificates are dispatched to affiliated institutions approximately 3 to 4 weeks after online declaration. Online printouts remain valid for provisional admissions.
-                        </p>
-                    </details>
-                </div>
-            </section>
-
-            <!-- App Policies & GitHub Pages Navigation Footer -->
-            <footer class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-3.5">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <div>
-                        <h3 class="font-display font-bold text-sm text-slate-900">Information &amp; Legal</h3>
-                        <p class="text-[11px] text-slate-500">Official source &amp; application documentation</p>
-                    </div>
-                    <a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-sky-700 bg-sky-50 border border-sky-200/80 px-2.5 py-1.5 rounded-lg flex items-center space-x-1">
-                        <span>jkbose.jk.gov.in</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2 text-[11px] font-medium">
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
-                        <i class="fa-solid fa-circle-info text-slate-500 w-3.5 text-center"></i>
-                        <span>About Us</span>
-                    </a>
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
-                        <i class="fa-solid fa-envelope text-slate-500 w-3.5 text-center"></i>
-                        <span>Contact Us</span>
-                    </a>
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
-                        <i class="fa-solid fa-circle-exclamation text-slate-500 w-3.5 text-center"></i>
-                        <span>Disclaimer</span>
-                    </a>
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
-                        <i class="fa-solid fa-shield-halved text-slate-500 w-3.5 text-center"></i>
-                        <span>Privacy Policy</span>
-                    </a>
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html" class="col-span-2 flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
-                        <i class="fa-solid fa-file-contract text-slate-500 w-3.5 text-center"></i>
-                        <span>Terms &amp; Conditions</span>
-                    </a>
-                </div>
-            </footer>
-        </main>
-
-        <!-- Fixed Bottom Navigation Bar -->
-        <nav class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200/90">
-            <div class="grid grid-cols-4 h-16">
-                <a href="#results-section" class="flex flex-col items-center justify-center text-slate-900 font-bold text-[10px] space-y-1">
-                    <i class="fa-solid fa-house text-sm"></i>
-                    <span>Results</span>
-                </a>
-                <a href="#calculator-section" class="flex flex-col items-center justify-center text-slate-500 active:text-slate-900 font-semibold text-[10px] space-y-1">
-                    <i class="fa-solid fa-calculator text-sm"></i>
-                    <span>Calculator</span>
-                </a>
-                <a href="#guide-section" class="flex flex-col items-center justify-center text-slate-500 active:text-slate-900 font-semibold text-[10px] space-y-1">
-                    <i class="fa-solid fa-book-open text-sm"></i>
-                    <span>Guide</span>
-                </a>
-                <button onclick="toggleDrawer()" class="flex flex-col items-center justify-center text-slate-500 active:text-slate-900 font-semibold text-[10px] space-y-1">
-                    <i class="fa-solid fa-bars-staggered text-sm"></i>
-                    <span>Menu</span>
-                </button>
-            </div>
-        </nav>
-
-        <!-- Slide-Over App Drawer Menu -->
-        <div id="drawerOverlay" onclick="toggleDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-2xs z-50 hidden transition-opacity"></div>
-        <aside id="appDrawer" class="fixed top-0 right-0 h-full w-72 max-w-[82vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between">
-            <div>
-                <div class="p-5 bg-slate-900 text-white">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
-                            <i class="fa-solid fa-graduation-cap text-base text-sky-400"></i>
-                        </div>
-                        <button onclick="toggleDrawer()" aria-label="Close Menu" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
-                            <i class="fa-solid fa-xmark text-sm"></i>
-                        </button>
-                    </div>
-                    <h2 class="font-display font-bold text-base">JKBOSE Results</h2>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Student Result &amp; Academic Utility</p>
-                </div>
-
-                <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-190px)]">
-                    <p class="px-3 pt-1.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">App Sections</p>
-                    <a href="#results-section" onclick="toggleDrawer()" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
-                        <i class="fa-solid fa-magnifying-glass w-4 text-center text-slate-500"></i>
-                        <span>Examination Results</span>
-                    </a>
-                    <a href="#calculator-section" onclick="toggleDrawer()" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
-                        <i class="fa-solid fa-calculator w-4 text-center text-slate-500"></i>
-                        <span>Percentage Calculator</span>
-                    </a>
-                    <a href="#guide-section" onclick="toggleDrawer()" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
-                        <i class="fa-solid fa-book-bookmark w-4 text-center text-slate-500"></i>
-                        <span>Grading &amp; Student Guide</span>
-                    </a>
-
-                    <div class="my-2 border-t border-slate-100"></div>
-                    <p class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Legal &amp; Support Pages</p>
-
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
-                        <i class="fa-solid fa-circle-info w-4 text-center text-slate-500"></i>
-                        <span>About Us</span>
-                    </a>
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
-                        <i class="fa-solid fa-envelope w-4 text-center text-slate-500"></i>
-                        <span>Contact Us</span>
-                    </a>
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
-                        <i class="fa-solid fa-circle-exclamation w-4 text-center text-slate-500"></i>
-                        <span>Disclaimer</span>
-                    </a>
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
-                        <i class="fa-solid fa-shield-halved w-4 text-center text-slate-500"></i>
-                        <span>Privacy Policy</span>
-                    </a>
-                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
-                        <i class="fa-solid fa-file-contract w-4 text-center text-slate-500"></i>
-                        <span>Terms &amp; Conditions</span>
-                    </a>
-                </nav>
-            </div>
-
-            <div class="p-4 border-t border-slate-100 bg-slate-50 text-center">
-                <p class="text-[10px] text-slate-500 font-medium">Official Source: jkbose.jk.gov.in</p>
-            </div>
-        </aside>
-
-        <!-- External Official Portal Confirmation Sheet -->
-        <div id="portalModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-2xs hidden items-end sm:items-center justify-center p-4">
-            <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-900 flex items-center justify-center mx-auto mb-3">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-base"></i>
-                </div>
-                <h3 id="modalTitle" class="font-display font-bold text-base text-center text-slate-900">Opening Official Portal</h3>
-                <p class="text-xs text-slate-600 text-center mt-2 leading-relaxed">
-                    Proceeding to the official Jammu &amp; Kashmir Board of School Education portal at <span class="font-bold text-slate-900">jkbose.jk.gov.in</span>.
-                </p>
-                <div class="mt-5 flex flex-col gap-2">
-                    <a id="modalProceedLink" href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer" onclick="closePortalModal()" class="w-full py-3 rounded-xl bg-slate-900 active:bg-slate-800 text-white font-semibold text-xs text-center transition flex items-center justify-center space-x-2">
-                        <span>Continue to jkbose.jk.gov.in</span>
-                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </a>
-                    <button onclick="closePortalModal()" class="w-full py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-700 font-semibold text-xs transition">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Toast Feedback -->
-        <div id="toastBox" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden max-w-xs w-[88%] bg-slate-900 text-white text-[11px] font-medium px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-2.5">
-            <i class="fa-solid fa-circle-info text-sky-400 text-sm shrink-0"></i>
-            <span id="toastText">Notification</span>
-        </div>
-
+      <a href="https://spirostudy.unaux.com/jkbose-result-of-higher-secondary-examination-part-ii-class-12th-session-annual-regular-2024/" class="result-box">
+        Result of Higher Secondary Part II (Class 12th) - Session Annual Regular 2024
+      </a>
     </div>
 
-    <script>
-        // Toggle Navigation Drawer
-        function toggleDrawer() {
-            const drawer = document.getElementById('appDrawer');
-            const overlay = document.getElementById('drawerOverlay');
-            const isClosed = drawer.classList.contains('translate-x-full');
-
-            if (isClosed) {
-                drawer.classList.remove('translate-x-full');
-                overlay.classList.remove('hidden');
-            } else {
-                drawer.classList.add('translate-x-full');
-                overlay.classList.add('hidden');
-            }
-        }
-
-        // Division Filter
-        function filterDivision(division, btnElement) {
-            document.querySelectorAll('.div-tab').forEach(btn => {
-                btn.classList.remove('bg-white', 'text-slate-900', 'font-bold', 'shadow-2xs');
-                btn.classList.add('text-slate-600', 'font-medium');
-            });
-            btnElement.classList.add('bg-white', 'text-slate-900', 'font-bold', 'shadow-2xs');
-            btnElement.classList.remove('text-slate-600', 'font-medium');
-
-            document.querySelectorAll('.result-card').forEach(card => {
-                const supportedDivs = card.getAttribute('data-division') || '';
-                if (supportedDivs.includes(division)) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-
-            const label = division === 'all' ? 'All Divisions' : (division === 'kashmir' ? 'Kashmir Division' : 'Jammu Division');
-            showInfoToast(`Showing portals for ${label}`);
-        }
-
-        // Percentage & Division Calculator
-        function calculateJKBOSEGrade() {
-            const obtainedInput = document.getElementById('marksObtained');
-            const maxInput = document.getElementById('maxMarks');
-            const resultBox = document.getElementById('calcResultBox');
-
-            const obtained = parseFloat(obtainedInput.value);
-            const max = parseFloat(maxInput.value);
-
-            if (isNaN(obtained) || obtained < 0 || obtained > max) {
-                showInfoToast(`Please enter valid marks between 0 and ${max}.`);
-                return;
-            }
-
-            const percentage = ((obtained / max) * 100).toFixed(2);
-            let grade = 'F';
-            let division = 'Re-appear';
-
-            if (percentage >= 75) {
-                grade = 'A1';
-                division = 'Distinction';
-            } else if (percentage >= 60) {
-                grade = 'A2';
-                division = '1st Division';
-            } else if (percentage >= 48) {
-                grade = 'B2';
-                division = '2nd Division';
-            } else if (percentage >= 33) {
-                grade = 'C2';
-                division = '3rd Division';
-            }
-
-            document.getElementById('outPercent').textContent = `${percentage}%`;
-            document.getElementById('outGrade').textContent = grade;
-            document.getElementById('outDivision').textContent = division;
-            resultBox.classList.remove('hidden');
-        }
-
-        // External Portal Confirmation Modal
-        function openResultPortalModal(title, url) {
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalProceedLink').href = url;
-            const modal = document.getElementById('portalModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closePortalModal() {
-            const modal = document.getElementById('portalModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Toast Feedback
-        let toastTimer;
-        function showInfoToast(message) {
-            const toast = document.getElementById('toastBox');
-            document.getElementById('toastText').textContent = message;
-            toast.classList.remove('hidden');
-
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
-        }
-    </script>
-</body>
-</html>
+    <div class="divider"></div>
+  </div>
