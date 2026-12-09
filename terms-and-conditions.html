@@ -1,721 +1,379 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Terms and Conditions for JKBOSE Results, an independent educational application developed by KASHMIRI DEVELOPERS.">
-  <meta name="robots" content="index, follow">
-  <title>Terms and Conditions | JKBOSE Results</title>
-  <link rel="canonical" href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Terms &amp; Conditions - JKBOSE Results</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <style>
-    #jkbose-terms {
-      --navy: #102448;
-      --blue: #1765d1;
-      --text: #344054;
-      --muted: #667085;
-      --line: #e7ecf3;
-      --soft: #f5f8fc;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      color: var(--text);
-      background: #fff;
-      line-height: 1.75;
-      width: 100%;
-      box-sizing: border-box;
-      overflow-wrap: anywhere;
-    }
-
-    #jkbose-terms * {
-      box-sizing: border-box;
-    }
-
-    #jkbose-terms .terms-container {
-      width: min(100% - 32px, 940px);
-      margin: auto;
-      padding: 42px 0 55px;
-    }
-
-    #jkbose-terms .terms-hero {
-      padding: 35px 28px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: linear-gradient(135deg, #f7faff, #ffffff);
-      margin-bottom: 30px;
-    }
-
-    #jkbose-terms .terms-label {
-      display: inline-block;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    #jkbose-terms h1 {
-      color: var(--navy);
-      font-size: clamp(30px, 5vw, 43px);
-      line-height: 1.2;
-      letter-spacing: -1.3px;
-      margin: 0 0 14px;
-    }
-
-    #jkbose-terms .hero-description {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 720px;
-      margin: 0;
-    }
-
-    #jkbose-terms .updated {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      margin-top: 22px;
-      padding-top: 17px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    #jkbose-terms .terms-section {
-      padding: 23px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    #jkbose-terms h2 {
-      color: var(--navy);
-      font-size: 19px;
-      line-height: 1.4;
-      margin: 0 0 12px;
-      font-weight: 750;
-    }
-
-    #jkbose-terms p {
-      font-size: 14px;
-      margin: 0 0 12px;
-    }
-
-    #jkbose-terms p:last-child {
-      margin-bottom: 0;
-    }
-
-    #jkbose-terms ul {
-      padding-left: 22px;
-      margin: 10px 0 0;
-    }
-
-    #jkbose-terms li {
-      font-size: 14px;
-      padding-left: 4px;
-      margin-bottom: 7px;
-    }
-
-    #jkbose-terms a {
-      color: var(--blue);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    #jkbose-terms a:hover {
-      text-decoration: underline;
-    }
-
-    #jkbose-terms .notice {
-      padding: 17px 19px;
-      border: 1px solid #dce8fb;
-      background: #f4f8ff;
-      border-radius: 12px;
-      margin: 20px 0;
-      font-size: 13px;
-    }
-
-    #jkbose-terms .contact-card {
-      margin-top: 28px;
-      padding: 25px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-    }
-
-    #jkbose-terms .contact-card h2 {
-      margin-bottom: 10px;
-    }
-
-    #jkbose-terms .terms-footer {
-      margin-top: 35px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    #jkbose-terms .terms-footer a {
-      margin: 0 8px;
-    }
-
-    @media (max-width: 600px) {
-      #jkbose-terms .terms-container {
-        width: min(100% - 24px, 940px);
-        padding-top: 22px;
-      }
-
-      #jkbose-terms .terms-hero {
-        padding: 25px 19px;
-        border-radius: 15px;
-      }
-
-      #jkbose-terms .terms-section {
-        padding: 20px 0;
-      }
-
-      #jkbose-terms h2 {
-        font-size: 17px;
-      }
-
-      #jkbose-terms p,
-      #jkbose-terms li {
-        font-size: 13.5px;
-      }
-
-      #jkbose-terms .contact-card {
-        padding: 20px;
-      }
-    }
-  </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
+<body class="bg-stone-100 text-slate-800 font-sans antialiased selection:bg-slate-900 selection:text-white">
 
-<body>
-<main id="jkbose-terms">
-  <div class="terms-container">
+    <!-- Mobile App Shell -->
+    <div class="max-w-md mx-auto min-h-screen bg-[#f7f8fa] shadow-xl border-x border-slate-200/70 pb-12 relative">
 
-    <header class="terms-hero">
-      <span class="terms-label">Legal Information</span>
-      <h1>Terms and Conditions</h1>
-      <p class="hero-description">
-        Please read these Terms and Conditions carefully before accessing or
-        using the JKBOSE Results application or its associated website.
-        These terms explain the conditions governing your use of our
-        educational information service.
-      </p>
-      <div class="updated">
-        <span><strong>Application:</strong> JKBOSE Results</span>
-        <span><strong>Developer:</strong> KASHMIRI DEVELOPERS</span>
-        <span><strong>Last Updated:</strong> 9 December 2026</span>
-      </div>
-    </header>
+        <!-- Sticky Top App Bar -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3.5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" aria-label="Back to Home" class="w-10 h-10 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-800 flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </a>
+                    <div>
+                        <h1 class="font-display font-extrabold text-[17px] text-slate-900 tracking-tight leading-none">Terms &amp; Conditions</h1>
+                        <p class="text-[11px] font-medium text-slate-500 mt-1">JKBOSE Results • Legal Documentation</p>
+                    </div>
+                </div>
 
-    <div class="notice">
-      <strong>Important:</strong> JKBOSE Results is an independently developed
-      educational information application. It is not an official application
-      of the Jammu and Kashmir Board of School Education (JKBOSE), any
-      government department, or any government authority.
+                <button onclick="toggleDrawer()" aria-label="Open Navigation Menu" class="w-10 h-10 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-800 flex items-center justify-center transition">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Legal Document Viewport -->
+        <main class="px-4 pt-4 space-y-4">
+
+            <!-- Terms Header Card -->
+            <section class="bg-slate-900 text-white rounded-3xl p-5 shadow-sm">
+                <div class="inline-flex items-center space-x-1.5 bg-white/10 border border-white/10 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-wide text-sky-300 uppercase mb-3">
+                    <i class="fa-solid fa-file-contract"></i>
+                    <span>Terms of Service</span>
+                </div>
+                <h2 class="font-display font-bold text-xl leading-snug">
+                    Terms &amp; Conditions for JKBOSE Results
+                </h2>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    Published and governed by <strong class="text-white">KASHMIRI DEVELOPERS</strong>. These Terms &amp; Conditions govern your access to and use of the <strong>JKBOSE Results</strong> application and its companion pages.
+                </p>
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+                    <span>Effective Date:</span>
+                    <span class="font-semibold text-white">09 December 2026</span>
+                </div>
+            </section>
+
+            <!-- Quick Terms Overview Box -->
+            <section class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-3">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-scale-balanced text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900">Key Usage Summary</h3>
+                        <p class="text-[11px] text-slate-500">Essential rules for using this educational application</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="block text-slate-400 text-[10px] uppercase font-bold">Affiliation</span>
+                        <span class="font-bold text-slate-900">Independent App</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="block text-slate-400 text-[10px] uppercase font-bold">Official Source</span>
+                        <span class="font-bold text-slate-900">jkbose.jk.gov.in</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="block text-slate-400 text-[10px] uppercase font-bold">Tools Provided</span>
+                        <span class="font-bold text-slate-900">Guides &amp; Calculator</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="block text-slate-400 text-[10px] uppercase font-bold">Publisher</span>
+                        <span class="font-bold text-slate-900">KASHMIRI DEVELOPERS</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Full Legal Clauses -->
+            <article class="bg-white rounded-3xl p-5 border border-slate-200/85 shadow-2xs space-y-6 text-xs text-slate-600 leading-relaxed">
+
+                <!-- Section 1 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">1. Acceptance of Terms</h3>
+                    <p>
+                        These Terms &amp; Conditions ("Terms") constitute a legally binding agreement between you ("User," "you," or "your") and <strong>KASHMIRI DEVELOPERS</strong> ("we," "our," or "us") governing your access to and use of the <strong>JKBOSE Results</strong> mobile application ("Application") and associated web pages hosted at <span class="font-semibold text-slate-800">https://developerdragonpanda.github.io/JKBOSE-Results/</span>.
+                    </p>
+                    <p>
+                        By downloading, installing, opening, browsing, or using any feature of <strong>JKBOSE Results</strong>, you confirm that you have read, understood, and agreed to be bound by these Terms as well as our <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="font-semibold text-sky-700 underline">Privacy Policy</a> and <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="font-semibold text-sky-700 underline">Disclaimer</a>. If you do not agree with any part of these Terms, please do not install or use the Application.
+                    </p>
+                    <p>
+                        If you are a student under the age of 18, you may use the Application with the awareness and guidance of a parent, legal guardian, or school educator.
+                    </p>
+                </section>
+
+                <!-- Section 2 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">2. Independent Nature &amp; No Government Affiliation</h3>
+                    <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-slate-700 space-y-1.5">
+                        <p class="font-bold text-slate-900 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-building-columns text-amber-700"></i>
+                            <span>No Official Board or Government Relationship</span>
+                        </p>
+                        <p class="text-[11px] leading-relaxed">
+                            <strong>JKBOSE Results</strong> is an independent student utility and informational application created by <strong>KASHMIRI DEVELOPERS</strong>. This Application is <strong>not affiliated with, endorsed by, sponsored by, authorized by, or operated on behalf of</strong> the Jammu and Kashmir Board of School Education (JKBOSE) or any government department, statutory authority, or state/union territory administration.
+                        </p>
+                        <p class="text-[11px] leading-relaxed">
+                            The sole official portal for Jammu and Kashmir Board of School Education examinations, notifications, gazettes, and result declarations is <a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 underline">https://jkbose.jk.gov.in/</a>.
+                        </p>
+                    </div>
+                    <p>
+                        We do not issue official marks cards, certificates, roll number slips, or admission confirmations. Any academic or administrative decision taken by a student, parent, or institution must be verified directly against official records published on <span class="font-semibold text-slate-800">https://jkbose.jk.gov.in/</span> or issued by authorized board offices.
+                    </p>
+                </section>
+
+                <!-- Section 3 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">3. Scope of Application Services</h3>
+                    <p>
+                        <strong>JKBOSE Results</strong> is provided as a free educational convenience tool designed to assist students, parents, and educators in Jammu and Kashmir and Ladakh. The Application offers:
+                    </p>
+                    <ul class="list-disc pl-4 space-y-1.5 text-slate-600">
+                        <li><strong>Portal Shortcuts &amp; Scheduled Dates:</strong> Quick-access cards for Class 10th, Class 11th, and Class 12th result portals along with listed target/scheduled result dates and division filter views.</li>
+                        <li><strong>Percentage &amp; Division Calculator:</strong> An interactive on-device calculation tool to estimate aggregate percentage, grade, and division based on user-entered marks and maximum marks.</li>
+                        <li><strong>Academic Reference &amp; Student Guides:</strong> Informational summaries covering Soft Zone and Hard Zone classifications, general minimum passing criteria, grading scales, re-evaluation steps, and common student FAQs.</li>
+                        <li><strong>Legal &amp; Support Pages:</strong> Direct access to informational and policy pages maintained by <strong>KASHMIRI DEVELOPERS</strong>.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 4 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">4. Accuracy of Information &amp; Scheduled Dates</h3>
+                    <p>
+                        While <strong>KASHMIRI DEVELOPERS</strong> strives to keep examination dates, academic summaries, passing rules, and portal links accurate and organized, examination schedules, official circulars, re-evaluation windows, and grading rules are determined exclusively by JKBOSE and may change without prior notice to us.
+                    </p>
+                    <p>
+                        Dates displayed inside the Application (including listed result dates for Class 10th, Class 12th, and Class 11th) are provided for reference and planning convenience and may be revised, advanced, or postponed by the board. Always rely on official notifications published on <span class="font-semibold text-slate-800">https://jkbose.jk.gov.in/</span> as final and authoritative.
+                    </p>
+                    <p>
+                        Similarly, outputs generated by the built-in <strong>Percentage &amp; Division Calculator</strong> are general estimates based on user input and standard board reference brackets; they do not replace an official marks card or institutional eligibility calculation.
+                    </p>
+                </section>
+
+                <!-- Section 5 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">5. External Links &amp; Third-Party Websites</h3>
+                    <p>
+                        The Application contains links and confirmation prompts that direct you to external websites, primarily the official JKBOSE website (<span class="font-semibold text-slate-800">https://jkbose.jk.gov.in/</span>) and our companion pages on <span class="font-semibold text-slate-800">https://developerdragonpanda.github.io/JKBOSE-Results/</span>.
+                    </p>
+                    <p>
+                        External websites are not under the operational control of <strong>KASHMIRI DEVELOPERS</strong>. We are not responsible for server downtime, heavy traffic slowdowns during result hours, link changes, page formatting, security, availability, or policies of <span class="font-semibold text-slate-800">jkbose.jk.gov.in</span> or any external site. Your use of any external website is governed by that website's own terms and policies.
+                    </p>
+                </section>
+
+                <!-- Section 6 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">6. Acceptable Use &amp; Prohibited Conduct</h3>
+                    <p>
+                        You agree to use <strong>JKBOSE Results</strong> solely for lawful, personal, and educational purposes. You must not:
+                    </p>
+                    <ul class="list-disc pl-4 space-y-1.5 text-slate-600">
+                        <li>Attempt to reverse-engineer, decompile, disassemble, or extract source code from the Application except to the extent expressly permitted by applicable law.</li>
+                        <li>Use automated scripts, bots, scrapers, or denial-of-service tools against the Application, its GitHub Pages links, or external government portals.</li>
+                        <li>Interfere with, bypass, or disrupt security features, navigation controls, or normal operation of the Application.</li>
+                        <li>Misrepresent the Application as an official government portal or use its content for unlawful, fraudulent, or misleading activities.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 7 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">7. Intellectual Property Rights</h3>
+                    <p>
+                        All original user interface layouts, custom copy, educational guides, calculator logic, and visual presentation created by <strong>KASHMIRI DEVELOPERS</strong> for <strong>JKBOSE Results</strong> are the intellectual property of <strong>KASHMIRI DEVELOPERS</strong> or its respective licensors, subject to applicable copyright and trademark laws.
+                    </p>
+                    <p>
+                        Third-party names, acronyms, official logos, and government marks—including references to JKBOSE—belong to their respective owners. Mention of JKBOSE or <span class="font-semibold text-slate-800">jkbose.jk.gov.in</span> is strictly for descriptive identification and educational reference purposes and does not imply ownership or endorsement.
+                    </p>
+                </section>
+
+                <!-- Section 8 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">8. Disclaimer of Warranties</h3>
+                    <p>
+                        The Application and all information, tools, dates, and guides made available through it are provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory.
+                    </p>
+                    <p>
+                        To the fullest extent permitted by law, <strong>KASHMIRI DEVELOPERS</strong> disclaims all implied warranties, including warranties of merchantability, fitness for a particular purpose, accuracy, completeness, non-infringement, and uninterrupted or error-free operation.
+                    </p>
+                </section>
+
+                <!-- Section 9 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">9. Limitation of Liability</h3>
+                    <p>
+                        To the maximum extent permitted by applicable law, in no event shall <strong>KASHMIRI DEVELOPERS</strong>, its creators, contributors, or affiliates be liable for any direct, indirect, incidental, special, consequential, or punitive damages—including loss of academic opportunity, missed admission or re-evaluation deadlines, reliance on estimated marks or dates, service interruptions, or device issues—arising out of or relating to your use of or inability to use <strong>JKBOSE Results</strong> or any linked external portal.
+                    </p>
+                </section>
+
+                <!-- Section 10 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">10. Modifications, Suspension &amp; Governing Law</h3>
+                    <p>
+                        <strong>KASHMIRI DEVELOPERS</strong> reserves the right at any time to modify, update, suspend, or discontinue any feature, guide, date listing, or page of the Application, and to revise these Terms by updating the "Effective Date" and publishing the revised Terms on this page. Continued use of the Application after changes take effect constitutes acceptance of the revised Terms.
+                    </p>
+                    <p>
+                        These Terms shall be governed by and construed in accordance with the laws of <strong>India</strong>, subject to the jurisdiction of competent courts in accordance with applicable law.
+                    </p>
+                </section>
+
+                <!-- Section 11: Contact Information -->
+                <section class="space-y-2.5 pt-2 border-t border-slate-100">
+                    <h3 class="font-display font-bold text-sm text-slate-900">11. Contact Information</h3>
+                    <p>
+                        For questions, support requests, or notices concerning these Terms &amp; Conditions or the <strong>JKBOSE Results</strong> application, please contact us:
+                    </p>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-[11px]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-500 font-medium">Organization:</span>
+                            <span class="font-bold text-slate-900">KASHMIRI DEVELOPERS</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-500 font-medium">Application:</span>
+                            <span class="font-bold text-slate-900">JKBOSE Results</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-500 font-medium">Support Email:</span>
+                            <a href="mailto:contact@kashmiridevelopers.in" class="font-bold text-sky-700 underline">contact@kashmiridevelopers.in</a>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-500 font-medium">Official Website:</span>
+                            <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" class="font-semibold text-slate-800">GitHub Pages Portal</a>
+                        </div>
+                    </div>
+                </section>
+
+            </article>
+
+            <!-- Consistent Legal & Site Navigation Footer -->
+            <footer class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-3.5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900">All App Pages</h3>
+                        <p class="text-[11px] text-slate-500">JKBOSE Results Documentation</p>
+                    </div>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" class="text-[11px] font-semibold text-slate-900 bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg flex items-center space-x-1">
+                        <i class="fa-solid fa-house text-[10px]"></i>
+                        <span>Home</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-[11px] font-medium">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-circle-info text-slate-500 w-3.5 text-center"></i>
+                        <span>About Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-envelope text-slate-500 w-3.5 text-center"></i>
+                        <span>Contact Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-circle-exclamation text-slate-500 w-3.5 text-center"></i>
+                        <span>Disclaimer</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-shield-halved text-slate-500 w-3.5 text-center"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html" class="col-span-2 flex items-center space-x-2 p-2.5 rounded-xl bg-slate-900 text-white font-semibold">
+                        <i class="fa-solid fa-file-contract text-sky-400 w-3.5 text-center"></i>
+                        <span>Terms &amp; Conditions</span>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+
+        <!-- Slide-Over App Drawer Menu -->
+        <div id="drawerOverlay" onclick="toggleDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-2xs z-50 hidden transition-opacity"></div>
+        <aside id="appDrawer" class="fixed top-0 right-0 h-full w-72 max-w-[82vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between">
+            <div>
+                <div class="p-5 bg-slate-900 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-base text-sky-400"></i>
+                        </div>
+                        <button onclick="toggleDrawer()" aria-label="Close Menu" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+                    <h2 class="font-display font-bold text-base">JKBOSE Results</h2>
+                    <p class="text-[11px] text-slate-400 mt-0.5">By KASHMIRI DEVELOPERS</p>
+                </div>
+
+                <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-190px)]">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-house w-4 text-center text-slate-500"></i>
+                        <span>Home Screen</span>
+                    </a>
+
+                    <div class="my-2 border-t border-slate-100"></div>
+                    <p class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Legal &amp; Support Pages</p>
+
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-circle-info w-4 text-center text-slate-500"></i>
+                        <span>About Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-envelope w-4 text-center text-slate-500"></i>
+                        <span>Contact Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-circle-exclamation w-4 text-center text-slate-500"></i>
+                        <span>Disclaimer</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-shield-halved w-4 text-center text-slate-500"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-slate-100 text-slate-900 font-bold text-xs transition">
+                        <i class="fa-solid fa-file-contract w-4 text-center text-sky-600"></i>
+                        <span>Terms &amp; Conditions</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-slate-100 bg-slate-50 text-center">
+                <p class="text-[10px] text-slate-500 font-medium">&copy; 2026 KASHMIRI DEVELOPERS</p>
+            </div>
+        </aside>
+
     </div>
 
-    <section class="terms-section">
-      <h2>1. Acceptance of These Terms</h2>
-      <p>
-        By downloading, installing, accessing, or using the JKBOSE Results
-        application or its associated website, you acknowledge that you have
-        read and understood these Terms and Conditions and agree to use the
-        service in accordance with them.
-      </p>
-      <p>
-        If you do not agree with these terms, please discontinue using the
-        application and its associated services.
-      </p>
-      <p>
-        These terms apply to users accessing the application through
-        supported Android devices, web browsers, or other supported access
-        methods.
-      </p>
-    </section>
+    <script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('appDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
 
-    <section class="terms-section">
-      <h2>2. Application Identity and Developer</h2>
-      <p>
-        JKBOSE Results is developed and maintained by
-        <strong>KASHMIRI DEVELOPERS</strong>, an independent developer of
-        websites, applications, and digital services.
-      </p>
-      <ul>
-        <li><strong>Application Name:</strong> JKBOSE Results</li>
-        <li><strong>Package ID:</strong> in.kashmiridevelopers.jkboseresults</li>
-        <li><strong>Developer:</strong> KASHMIRI DEVELOPERS</li>
-        <li><strong>Developer Website:</strong>
-          <a href="https://kashmiridevelopers.in/" target="_blank" rel="noopener noreferrer">kashmiridevelopers.in</a>
-        </li>
-        <li><strong>Contact Email:</strong>
-          <a href="mailto:contact@kashmiridevelopers.in">contact@kashmiridevelopers.in</a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="terms-section">
-      <h2>3. No Government Affiliation or Official Association</h2>
-      <p>
-        This application is independently developed and is not owned,
-        operated, sponsored, endorsed, approved, or officially maintained
-        by JKBOSE or any other government organisation.
-      </p>
-      <p>
-        The application does not represent itself as an official government
-        application, examination authority, board portal, or government
-        service.
-      </p>
-      <p>
-        References to JKBOSE, examinations, academic results, and related
-        educational information are used only to identify the subject matter
-        of the application.
-      </p>
-      <p>
-        Users should contact the relevant official authority for official
-        confirmation, corrections, complaints, or examination-related
-        decisions.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>4. Purpose and Scope of the Application</h2>
-      <p>
-        JKBOSE Results is designed to provide students and other users with
-        convenient access to publicly available examination result
-        information and related educational resources.
-      </p>
-      <p>The application may provide access to information relating to:</p>
-      <ul>
-        <li>Class 10th examination results.</li>
-        <li>Class 11th examination results.</li>
-        <li>Class 12th examination results.</li>
-        <li>Publicly available result notifications and updates.</li>
-        <li>Officially published result documents and Gazette resources.</li>
-        <li>Other relevant educational information made available through
-          supported sources.</li>
-      </ul>
-      <p>
-        The availability of any particular result, document, examination,
-        or feature is subject to the availability of the relevant source.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>5. Sources of Information</h2>
-      <p>
-        Result-related information and educational resources accessible
-        through the application are obtained or referenced from publicly
-        available sources, including official JKBOSE publications,
-        notifications, result portals, and Gazette documents.
-      </p>
-      <p>
-        The official JKBOSE website can be accessed at:
-        <a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">
-          https://jkbose.jk.gov.in/
-        </a>
-      </p>
-      <p>
-        The application acts as an independent access and convenience
-        platform. It does not independently conduct examinations, evaluate
-        answer scripts, declare results, issue marksheets, or certify
-        academic records.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>6. Accuracy and Verification of Results</h2>
-      <p>
-        Although reasonable care may be taken to provide useful and
-        accessible information, KASHMIRI DEVELOPERS does not guarantee
-        that every result, record, notification, document, or displayed
-        detail will always be accurate, complete, current, or free from
-        errors.
-      </p>
-      <p>
-        Information may be affected by publication delays, source website
-        changes, technical issues, incorrect source data, or subsequent
-        corrections made by the relevant authority.
-      </p>
-      <p>
-        Users must independently verify important academic information
-        through official JKBOSE channels before relying on it for
-        admissions, eligibility, applications, employment, or other
-        consequential purposes.
-      </p>
-      <p>
-        In the event of any difference between information displayed in
-        this application and an official JKBOSE record, the relevant
-        official record shall be treated as the authoritative reference.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>7. No Guarantee of Result Availability</h2>
-      <p>
-        The availability of examination results depends on publication
-        schedules, official source availability, network connectivity,
-        and the operation of external websites and services.
-      </p>
-      <p>
-        We do not guarantee uninterrupted access, immediate result
-        publication, permanent availability of documents, or continuous
-        operation of external result links.
-      </p>
-      <p>
-        Temporary unavailability, loading failures, server errors, or
-        delays may occur without prior notice.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>8. User Responsibilities</h2>
-      <p>
-        By using the application, you agree to use it responsibly and
-        only for lawful educational and informational purposes.
-      </p>
-      <p>You must not:</p>
-      <ul>
-        <li>Use the application for unlawful, fraudulent, or deceptive
-          activities.</li>
-        <li>Attempt to interfere with the application's operation,
-          availability, or security.</li>
-        <li>Attempt unauthorised access to servers, systems, or data.</li>
-        <li>Use automated methods to overload or disrupt the service.</li>
-        <li>Misrepresent information obtained through the application
-          as an official government communication.</li>
-        <li>Copy, redistribute, modify, or commercially exploit
-          protected application content without appropriate permission.</li>
-        <li>Use the application in a manner that violates applicable laws
-          or the rights of other individuals or organisations.</li>
-      </ul>
-    </section>
-
-    <section class="terms-section">
-      <h2>9. No Account or Registration Requirement</h2>
-      <p>
-        The application is designed to provide access to its available
-        educational information without requiring users to create an
-        account or register with KASHMIRI DEVELOPERS.
-      </p>
-      <p>
-        However, third-party websites or services opened through the
-        application may have their own registration, access, or usage
-        requirements. Those requirements are governed by the respective
-        third-party providers.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>10. Examination Information and Student Records</h2>
-      <p>
-        Users are responsible for entering and checking any examination
-        identifiers or other information they choose to submit to an
-        external result service.
-      </p>
-      <p>
-        Users should ensure that they access their own records or
-        information they are authorised to view. They should avoid
-        disclosing another person's private examination information
-        without lawful authority or permission.
-      </p>
-      <p>
-        KASHMIRI DEVELOPERS does not make academic decisions and cannot
-        alter, correct, improve, or officially validate any student's
-        examination result.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>11. Third-Party Websites and Services</h2>
-      <p>
-        The application may display, link to, or provide access to
-        third-party websites, official portals, document-hosting services,
-        or other external resources.
-      </p>
-      <p>
-        Such external services are independently operated and controlled
-        by their respective owners. We do not control their content,
-        security, availability, accuracy, privacy practices, or terms
-        of service.
-      </p>
-      <p>
-        Accessing an external website is at your discretion. You should
-        review its applicable policies and terms before using it.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>12. Advertisements and Google AdMob</h2>
-      <p>
-        The application may display third-party advertisements through
-        Google AdMob or its associated advertising services.
-      </p>
-      <p>
-        Advertisements may be provided by Google or other advertising
-        partners. Their availability, content, targeting, and presentation
-        may be controlled by those providers and applicable advertising
-        settings.
-      </p>
-      <p>
-        KASHMIRI DEVELOPERS does not necessarily own, produce, or endorse
-        the products, services, or claims presented in third-party
-        advertisements.
-      </p>
-      <p>
-        Any transaction, purchase, subscription, or interaction with an
-        advertiser is between the user and the relevant third party.
-        Users should independently review the advertiser's terms and
-        policies.
-      </p>
-      <p>
-        Advertising and related data practices are further described in
-        our Privacy Policy.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>13. Intellectual Property Rights</h2>
-      <p>
-        The application name, original design, interface elements,
-        original graphics, software code, and other materials created
-        specifically for JKBOSE Results may be protected by applicable
-        intellectual property laws.
-      </p>
-      <p>
-        Unless expressly permitted by the relevant rights holder or
-        applicable law, users must not reproduce, distribute, modify,
-        republish, sell, or commercially exploit protected materials
-        belonging to KASHMIRI DEVELOPERS.
-      </p>
-      <p>
-        Third-party names, trademarks, logos, documents, and other
-        materials remain the property of their respective owners.
-        Their appearance or reference in the application does not
-        transfer ownership or imply endorsement.
-      </p>
-      <p>
-        Rights in official publications and other third-party documents
-        remain with their respective rights holders and are subject to
-        applicable terms and laws.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>14. Privacy and Data Protection</h2>
-      <p>
-        Your use of the application is also subject to our Privacy Policy,
-        which explains the information that may be collected, processed,
-        or shared through the application and its integrated services.
-      </p>
-      <p>
-        The application does not require users to create an account.
-        However, third-party services, advertising SDKs, website
-        infrastructure, or external result portals may process certain
-        technical or usage information in accordance with their own
-        policies and applicable configurations.
-      </p>
-      <p>
-        Please review the
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
-          Privacy Policy
-        </a>
-        before using the application.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>15. Children and Student Users</h2>
-      <p>
-        The application provides educational information that may be
-        relevant to school students. Users who are minors should use
-        the application responsibly and, where appropriate, with
-        guidance from a parent or legal guardian.
-      </p>
-      <p>
-        Parents and guardians are encouraged to guide younger users
-        regarding online safety, third-party websites, and advertisements.
-      </p>
-      <p>
-        The developer's advertising and data practices must comply with
-        applicable laws and the requirements of the relevant app
-        distribution platform. These terms do not replace any
-        age-specific privacy or advertising requirements.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>16. Application Updates and Changes</h2>
-      <p>
-        KASHMIRI DEVELOPERS may update, improve, modify, suspend, or
-        discontinue features of the application or its associated
-        website when considered necessary.
-      </p>
-      <p>
-        Changes may be made to improve compatibility, security,
-        performance, usability, or access to educational information.
-      </p>
-      <p>
-        Certain changes may require users to install an updated
-        application version or use a supported device or browser.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>17. Suspension or Restriction of Access</h2>
-      <p>
-        We reserve the right to restrict or discontinue access to the
-        application or any of its services where reasonably necessary
-        for security, maintenance, technical, legal, or operational
-        reasons.
-      </p>
-      <p>
-        Access may also be restricted where use of the application
-        involves abuse, unauthorised interference, unlawful conduct,
-        or a violation of these terms.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>18. Disclaimer of Warranties</h2>
-      <p>
-        The application and its available information are provided on
-        an "as is" and "as available" basis, to the extent permitted
-        by applicable law.
-      </p>
-      <p>
-        We do not warrant that the application will always operate
-        without interruption, errors, delays, security issues, or
-        compatibility problems.
-      </p>
-      <p>
-        We do not guarantee the accuracy, completeness, reliability,
-        or continued availability of information obtained from
-        external sources.
-      </p>
-      <p>
-        Nothing in these terms excludes any warranty, right, or
-        protection that cannot lawfully be excluded under applicable law.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>19. Limitation of Liability</h2>
-      <p>
-        To the maximum extent permitted by applicable law, KASHMIRI
-        DEVELOPERS shall not be responsible for losses arising from
-        reliance on inaccurate, incomplete, delayed, or unavailable
-        third-party examination information, or from interruptions
-        affecting external services.
-      </p>
-      <p>
-        This includes, where legally permissible, indirect or
-        consequential losses resulting from the use of or inability
-        to use the application.
-      </p>
-      <p>
-        Nothing in these terms limits liability where such limitation
-        is prohibited by law, or removes any statutory rights or
-        remedies available to users.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>20. Changes to These Terms</h2>
-      <p>
-        We may revise these Terms and Conditions from time to time
-        to reflect changes in the application, services, legal
-        requirements, or operational practices.
-      </p>
-      <p>
-        The updated version will be published on this page with
-        a revised "Last Updated" date.
-      </p>
-      <p>
-        Continued use of the application after updated terms are
-        published indicates acceptance of the revised terms,
-        to the extent permitted by applicable law.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>21. Governing Law and Applicable Jurisdiction</h2>
-      <p>
-        These Terms and Conditions shall be interpreted in accordance
-        with the applicable laws of India.
-      </p>
-      <p>
-        Subject to applicable law and the jurisdiction of competent
-        statutory authorities and forums, disputes relating to these
-        terms shall be brought before the competent courts having
-        jurisdiction in Srinagar, Jammu and Kashmir, India.
-      </p>
-      <p>
-        Nothing in this section prevents a user from exercising
-        statutory rights or remedies before any forum that has
-        jurisdiction under applicable law.
-      </p>
-    </section>
-
-    <section class="terms-section">
-      <h2>22. Contact and Support</h2>
-      <p>
-        If you have questions, concerns, or requests relating to
-        these Terms and Conditions, the application, or its
-        educational information, you may contact the developer
-        using the details below.
-      </p>
-
-      <div class="contact-card">
-        <h2>KASHMIRI DEVELOPERS</h2>
-        <p><strong>Application:</strong> JKBOSE Results</p>
-        <p><strong>Email:</strong>
-          <a href="mailto:contact@kashmiridevelopers.in">
-            contact@kashmiridevelopers.in
-          </a>
-        </p>
-        <p><strong>Website:</strong>
-          <a href="https://kashmiridevelopers.in/" target="_blank" rel="noopener noreferrer">
-            https://kashmiridevelopers.in/
-          </a>
-        </p>
-        <p><strong>Developer Location:</strong> Srinagar, Jammu and Kashmir, India</p>
-      </div>
-    </section>
-
-    <section class="terms-section">
-      <h2>23. Final Acknowledgement</h2>
-      <p>
-        By accessing or using JKBOSE Results, you acknowledge that
-        this is an independent educational information application
-        developed by KASHMIRI DEVELOPERS and not an official
-        JKBOSE or government application.
-      </p>
-      <p>
-        You understand that examination-related information should
-        be verified through the relevant official sources and agree
-        to use the application responsibly in accordance with these
-        Terms and Conditions.
-      </p>
-    </section>
-
-    <footer class="terms-footer">
-      <p>JKBOSE Results · Developed by KASHMIRI DEVELOPERS</p>
-      <p>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/">
-          Home
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
-          Privacy Policy
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html">
-          Disclaimer
-        </a>
-      </p>
-      <p>Last Updated: 9 December 2026</p>
-    </footer>
-
-  </div>
-</main>
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
 </body>
 </html>
+```
+eof
+
+I have generated the full `terms-and-conditions.html` file for **JKBOSE Results** by **KASHMIRI DEVELOPERS** (`contact@kashmiridevelopers.in`), ready to upload to your repository under `https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html`.
