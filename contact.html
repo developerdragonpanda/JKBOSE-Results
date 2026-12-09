@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Us | JKBOSE Results</title>
+  <meta name="description" content="Contact KASHMIRI DEVELOPERS for JKBOSE Results application support, technical issues, feedback, suggestions and general enquiries.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html">
+
+  <style>
+    #jkbose-contact {
+      --navy: #102448;
+      --blue: #1765d1;
+      --text: #344054;
+      --muted: #667085;
+      --line: #e5eaf2;
+      --soft: #f5f8fc;
+
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: #fff;
+      color: var(--text);
+      line-height: 1.7;
+      width: 100%;
+      overflow-wrap: anywhere;
+      box-sizing: border-box;
+    }
+
+    #jkbose-contact * {
+      box-sizing: border-box;
+    }
+
+    #jkbose-contact .container {
+      width: min(100% - 32px, 940px);
+      margin: auto;
+      padding: 42px 0 55px;
+    }
+
+    #jkbose-contact .hero {
+      padding: 38px 30px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f3f8ff, #ffffff);
+      margin-bottom: 25px;
+    }
+
+    #jkbose-contact .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    #jkbose-contact h1 {
+      color: var(--navy);
+      font-size: clamp(32px, 5vw, 45px);
+      line-height: 1.2;
+      letter-spacing: -1.3px;
+      margin: 0 0 14px;
+    }
+
+    #jkbose-contact .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+      margin: 0;
+    }
+
+    #jkbose-contact .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    #jkbose-contact .panel {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 24px;
+      background: #fff;
+    }
+
+    #jkbose-contact h2 {
+      color: var(--navy);
+      font-size: 19px;
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+
+    #jkbose-contact .panel-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 20px;
+    }
+
+    #jkbose-contact .contact-item {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #jkbose-contact .contact-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    #jkbose-contact .contact-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    #jkbose-contact .contact-value {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    #jkbose-contact a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 650;
+    }
+
+    #jkbose-contact a:hover {
+      text-decoration: underline;
+    }
+
+    #jkbose-contact .form-group {
+      margin-bottom: 16px;
+    }
+
+    #jkbose-contact label {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    #jkbose-contact input,
+    #jkbose-contact select,
+    #jkbose-contact textarea {
+      width: 100%;
+      display: block;
+      border: 1px solid #dce3ed;
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    #jkbose-contact input:focus,
+    #jkbose-contact select:focus,
+    #jkbose-contact textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(23, 101, 209, .10);
+    }
+
+    #jkbose-contact textarea {
+      min-height: 135px;
+      resize: vertical;
+    }
+
+    #jkbose-contact input::placeholder,
+    #jkbose-contact textarea::placeholder {
+      color: #98a2b3;
+    }
+
+    #jkbose-contact .submit-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: #fff;
+      background: var(--blue);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    #jkbose-contact .submit-btn:hover {
+      background: #1054b5;
+      transform: translateY(-1px);
+    }
+
+    #jkbose-contact .privacy-note {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 13px;
+    }
+
+    #jkbose-contact .notice {
+      padding: 17px 19px;
+      border: 1px solid #dce8fb;
+      background: #f4f8ff;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-top: 22px;
+    }
+
+    #jkbose-contact .developer-section {
+      margin-top: 23px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--soft);
+    }
+
+    #jkbose-contact .developer-section p {
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    #jkbose-contact .developer-name {
+      font-size: 20px;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    #jkbose-contact .footer {
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+      padding-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    #jkbose-contact .footer a {
+      margin: 0 8px;
+    }
+
+    @media(max-width: 700px) {
+      #jkbose-contact .container {
+        width: min(100% - 24px, 940px);
+        padding-top: 22px;
+      }
+
+      #jkbose-contact .hero {
+        padding: 27px 20px;
+        border-radius: 15px;
+      }
+
+      #jkbose-contact .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #jkbose-contact .panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main id="jkbose-contact">
+  <div class="container">
+
+    <header class="hero">
+      <span class="eyebrow">We're Here to Help</span>
+      <h1>Contact Us</h1>
+      <p>
+        Have a question, suggestion, technical issue, or feedback
+        about JKBOSE Results? Get in touch with KASHMIRI DEVELOPERS.
+        We welcome genuine enquiries and feedback from our users.
+      </p>
+    </header>
+
+    <div class="contact-grid">
+
+      <!-- CONTACT INFORMATION -->
+      <section class="panel">
+        <h2>Get in Touch</h2>
+        <p class="panel-description">
+          Reach the development team using the contact details below.
+        </p>
+
+        <div class="contact-item">
+          <span class="contact-label">Email Support</span>
+          <div class="contact-value">
+            <a href="mailto:contact@kashmiridevelopers.in">
+              contact@kashmiridevelopers.in
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">Developer Website</span>
+          <div class="contact-value">
+            <a href="https://kashmiridevelopers.in/" target="_blank" rel="noopener noreferrer">
+              kashmiridevelopers.in
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">Developer</span>
+          <div class="contact-value">KASHMIRI DEVELOPERS</div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">Location</span>
+          <div class="contact-value">
+            Srinagar, Jammu and Kashmir, India
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">Application</span>
+          <div class="contact-value">JKBOSE Results</div>
+        </div>
+      </section>
+
+      <!-- CONTACT FORM -->
+      <section class="panel">
+        <h2>Send Us a Message</h2>
+        <p class="panel-description">
+          Complete the form below to prepare an email for our
+          development team.
+        </p>
+
+        <form id="jkbose-contact-form">
+
+          <div class="form-group">
+            <label for="jkbose-name">Your Name</label>
+            <input
+              type="text"
+              id="jkbose-name"
+              name="name"
+              placeholder="Enter your name"
+              maxlength="100"
+              autocomplete="name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="jkbose-email">Email Address</label>
+            <input
+              type="email"
+              id="jkbose-email"
+              name="email"
+              placeholder="Enter your email address"
+              maxlength="150"
+              autocomplete="email"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="jkbose-subject">Enquiry Type</label>
+            <select id="jkbose-subject" name="subject" required>
+              <option value="">Select an enquiry type</option>
+              <option value="Application Support">Application Support</option>
+              <option value="Technical Issue">Technical Issue</option>
+              <option value="Result Information">Result Information</option>
+              <option value="Feedback">Feedback</option>
+              <option value="Suggestion">Suggestion</option>
+              <option value="Privacy Concern">Privacy Concern</option>
+              <option value="Other Enquiry">Other Enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="jkbose-message">Your Message</label>
+            <textarea
+              id="jkbose-message"
+              name="message"
+              placeholder="Describe your question or concern..."
+              maxlength="4000"
+              required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Prepare Email
+          </button>
+
+          <p class="privacy-note">
+            Your form information is used to prepare an email in your
+            email application. This page does not directly submit or
+            store your message on a server. Review our
+            <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
+              Privacy Policy
+            </a>.
+          </p>
+
+        </form>
+      </section>
+
+    </div>
+
+    <div class="notice">
+      <strong>Important examination-related information:</strong>
+      JKBOSE Results is an independent educational application.
+      For official examination decisions, corrections, marksheet
+      issues, or verification of results, please contact the
+      relevant authority through its official website:
+      <a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">
+        jkbose.jk.gov.in
+      </a>.
+      We cannot officially modify or correct examination records.
+    </div>
+
+    <section class="developer-section">
+      <div class="developer-name">KASHMIRI DEVELOPERS</div>
+      <p>
+        Independent development of websites, mobile applications,
+        web applications, and digital technology services.
+      </p>
+      <p>
+        <strong>Email:</strong>
+        <a href="mailto:contact@kashmiridevelopers.in">
+          contact@kashmiridevelopers.in
+        </a>
+      </p>
+      <p>
+        <strong>Website:</strong>
+        <a href="https://kashmiridevelopers.in/" target="_blank" rel="noopener noreferrer">
+          https://kashmiridevelopers.in/
+        </a>
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>JKBOSE Results · Developed by KASHMIRI DEVELOPERS</p>
+      <p>
+        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/">
+          Home
+        </a>
+        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html">
+          About Us
+        </a>
+        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
+          Privacy Policy
+        </a>
+        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html">
+          Disclaimer
+        </a>
+        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html">
+          Terms
+        </a>
+      </p>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("jkbose-contact-form");
+
+  if (!form) return;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const name = document.getElementById("jkbose-name").value.trim();
+    const email = document.getElementById("jkbose-email").value.trim();
+    const subject = document.getElementById("jkbose-subject").value;
+    const message = document.getElementById("jkbose-message").value.trim();
+
+    if (!name || !email || !subject || !message) return;
+
+    const emailSubject = encodeURIComponent(
+      "[JKBOSE Results] " + subject
+    );
+
+    const emailBody = encodeURIComponent(
+      "Hello KASHMIRI DEVELOPERS,\n\n" +
+      "I am contacting you regarding JKBOSE Results.\n\n" +
+      "Name: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "Enquiry Type: " + subject + "\n\n" +
+      "Message:\n" + message + "\n\n" +
+      "Regards,\n" + name
+    );
+
+    const mailtoLink =
+      "mailto:contact@kashmiridevelopers.in" +
+      "?subject=" + emailSubject +
+      "&body=" + emailBody;
+
+    window.location.href = mailtoLink;
+  });
+})();
+</script>
+
+</body>
+</html>
