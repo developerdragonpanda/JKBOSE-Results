@@ -1,503 +1,266 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>About Us - JKBOSE Results</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <title>About Us | JKBOSE Results</title>
-  <meta name="description" content="Learn about JKBOSE Results, an independent educational application developed by KASHMIRI DEVELOPERS to provide convenient access to Jammu and Kashmir Board examination results and educational information.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html">
-
-  <style>
-    #jkbose-about {
-      --navy: #102448;
-      --blue: #1765d1;
-      --text: #344054;
-      --muted: #667085;
-      --line: #e7ecf3;
-      --soft: #f5f8fc;
-
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: #fff;
-      color: var(--text);
-      line-height: 1.75;
-      width: 100%;
-      overflow-wrap: anywhere;
-      box-sizing: border-box;
-    }
-
-    #jkbose-about * {
-      box-sizing: border-box;
-    }
-
-    #jkbose-about .about-container {
-      width: min(100% - 32px, 940px);
-      margin: auto;
-      padding: 42px 0 55px;
-    }
-
-    #jkbose-about .hero {
-      padding: 38px 30px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: linear-gradient(135deg, #f4f8ff, #fff 75%);
-      margin-bottom: 28px;
-    }
-
-    #jkbose-about .eyebrow {
-      display: inline-block;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    #jkbose-about h1 {
-      color: var(--navy);
-      font-size: clamp(32px, 5vw, 46px);
-      line-height: 1.18;
-      letter-spacing: -1.4px;
-      margin: 0 0 15px;
-    }
-
-    #jkbose-about .hero-description {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 720px;
-      margin: 0;
-    }
-
-    #jkbose-about .section {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    #jkbose-about h2 {
-      color: var(--navy);
-      font-size: 20px;
-      line-height: 1.4;
-      margin: 0 0 12px;
-      font-weight: 750;
-    }
-
-    #jkbose-about p {
-      font-size: 14px;
-      margin: 0 0 12px;
-    }
-
-    #jkbose-about p:last-child {
-      margin-bottom: 0;
-    }
-
-    #jkbose-about ul {
-      padding-left: 22px;
-      margin: 12px 0 0;
-    }
-
-    #jkbose-about li {
-      font-size: 14px;
-      margin-bottom: 8px;
-      padding-left: 4px;
-    }
-
-    #jkbose-about a {
-      color: var(--blue);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    #jkbose-about a:hover {
-      text-decoration: underline;
-    }
-
-    #jkbose-about .notice {
-      background: #f4f8ff;
-      border: 1px solid #dce8fb;
-      border-radius: 13px;
-      padding: 18px 20px;
-      margin: 22px 0;
-      font-size: 13px;
-    }
-
-    #jkbose-about .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px;
-      margin-top: 18px;
-    }
-
-    #jkbose-about .feature {
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 18px;
-    }
-
-    #jkbose-about .feature strong {
-      display: block;
-      color: var(--navy);
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
-
-    #jkbose-about .feature span {
-      color: var(--muted);
-      font-size: 13px;
-      display: block;
-    }
-
-    #jkbose-about .developer-card {
-      background: linear-gradient(135deg, #f4f8ff, #fff);
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      padding: 25px;
-      margin-top: 18px;
-    }
-
-    #jkbose-about .developer-name {
-      color: var(--navy);
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 8px;
-    }
-
-    #jkbose-about .developer-details {
-      margin-top: 16px;
-      padding-top: 15px;
-      border-top: 1px solid var(--line);
-    }
-
-    #jkbose-about .developer-details p {
-      margin-bottom: 8px;
-    }
-
-    #jkbose-about .about-footer {
-      padding-top: 25px;
-      margin-top: 32px;
-      text-align: center;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    #jkbose-about .about-footer a {
-      margin: 0 8px;
-    }
-
-    @media(max-width: 600px) {
-      #jkbose-about .about-container {
-        width: min(100% - 24px, 940px);
-        padding-top: 22px;
-      }
-
-      #jkbose-about .hero {
-        padding: 27px 20px;
-        border-radius: 15px;
-      }
-
-      #jkbose-about .section {
-        padding: 20px 0;
-      }
-
-      #jkbose-about h2 {
-        font-size: 18px;
-      }
-
-      #jkbose-about p,
-      #jkbose-about li {
-        font-size: 13.5px;
-      }
-
-      #jkbose-about .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      #jkbose-about .developer-card {
-        padding: 20px;
-      }
-    }
-  </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
+<body class="bg-stone-100 text-slate-800 font-sans antialiased selection:bg-slate-900 selection:text-white">
 
-<body>
-<main id="jkbose-about">
-  <div class="about-container">
+    <!-- Mobile App Shell -->
+    <div class="max-w-md mx-auto min-h-screen bg-[#f7f8fa] shadow-xl border-x border-slate-200/70 pb-12 relative">
 
-    <header class="hero">
-      <span class="eyebrow">About the Application</span>
-      <h1>About JKBOSE Results</h1>
-      <p class="hero-description">
-        JKBOSE Results is an independent educational information
-        application developed to make examination result information
-        and related educational resources more convenient to access
-        for students and users across Jammu and Kashmir.
-      </p>
-    </header>
+        <!-- Sticky Top App Bar -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3.5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" aria-label="Back to Home" class="w-10 h-10 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-800 flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </a>
+                    <div>
+                        <h1 class="font-display font-extrabold text-[17px] text-slate-900 tracking-tight leading-none">About Us</h1>
+                        <p class="text-[11px] font-medium text-slate-500 mt-1">JKBOSE Results • Application Overview</p>
+                    </div>
+                </div>
 
-    <div class="notice">
-      <strong>Independent Application Notice:</strong>
-      JKBOSE Results is developed by KASHMIRI DEVELOPERS.
-      It is not an official application of the Jammu and Kashmir
-      Board of School Education (JKBOSE), nor is it affiliated
-      with or endorsed by any government department or authority.
+                <button onclick="toggleDrawer()" aria-label="Open Navigation Menu" class="w-10 h-10 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-800 flex items-center justify-center transition">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Viewport -->
+        <main class="px-4 pt-4 space-y-4">
+
+            <!-- Hero Card -->
+            <section class="bg-slate-900 text-white rounded-3xl p-5 shadow-sm">
+                <div class="inline-flex items-center space-x-1.5 bg-white/10 border border-white/10 px-2.5 py-1 rounded-lg text-[10px] font-semibold tracking-wide text-sky-300 uppercase mb-3">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Student Utility &amp; Guide</span>
+                </div>
+                <h2 class="font-display font-bold text-xl leading-snug">
+                    About JKBOSE Results
+                </h2>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    Built by <strong class="text-white">KASHMIRI DEVELOPERS</strong> to give Class 10th, 11th, and 12th students a clear schedule overview, percentage calculator, and academic reference guide.
+                </p>
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+                    <span>Organization:</span>
+                    <span class="font-semibold text-white">KASHMIRI DEVELOPERS</span>
+                </div>
+            </section>
+
+            <!-- Feature Highlights -->
+            <section class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-3">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-layer-group text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900">What This App Provides</h3>
+                        <p class="text-[11px] text-slate-500">Practical tools designed for students and parents</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="block text-slate-400 text-[10px] uppercase font-bold">Classes Covered</span>
+                        <span class="font-bold text-slate-900">10th, 11th &amp; 12th</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="block text-slate-400 text-[10px] uppercase font-bold">Built-In Tool</span>
+                        <span class="font-bold text-slate-900">Marks Calculator</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="block text-slate-400 text-[10px] uppercase font-bold">Official Source</span>
+                        <span class="font-bold text-slate-900">jkbose.jk.gov.in</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="block text-slate-400 text-[10px] uppercase font-bold">Data Privacy</span>
+                        <span class="font-bold text-slate-900">Zero Data Collected</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed About Content -->
+            <article class="bg-white rounded-3xl p-5 border border-slate-200/85 shadow-2xs space-y-6 text-xs text-slate-600 leading-relaxed">
+
+                <!-- Section 1 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">1. Our Purpose</h3>
+                    <p>
+                        Result season can be stressful for students and families across Jammu and Kashmir and Ladakh, especially when navigating division schedules, subject grading rules, and re-evaluation steps. <strong>JKBOSE Results</strong> was created by <strong>KASHMIRI DEVELOPERS</strong> to bring scheduled result dates, a local marks and percentage calculator, and clear board reference notes into one organized mobile interface.
+                    </p>
+                </section>
+
+                <!-- Section 2 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">2. Independent Status &amp; Official Portal</h3>
+                    <p>
+                        <strong>JKBOSE Results</strong> is an independent educational utility and is not affiliated with, endorsed by, or connected to the Jammu and Kashmir Board of School Education (JKBOSE) or any government agency.
+                    </p>
+                    <p>
+                        All official result declarations, notifications, gazettes, and marks card records are published exclusively on the official JKBOSE portal at <a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 underline">https://jkbose.jk.gov.in/</a>. Our app helps direct users to official portals and provides educational context alongside them.
+                    </p>
+                </section>
+
+                <!-- Section 3 -->
+                <section class="space-y-2">
+                    <h3 class="font-display font-bold text-sm text-slate-900">3. Privacy-First Design</h3>
+                    <p>
+                        We built <strong>JKBOSE Results</strong> without accounts, login forms, advertising SDKs, or personal data collection. Calculations performed in the marks calculator run locally on your device, and your privacy rights are detailed in our <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="font-semibold text-sky-700 underline">Privacy Policy</a>.
+                    </p>
+                </section>
+
+                <!-- Section 4 -->
+                <section class="space-y-2.5 pt-2 border-t border-slate-100">
+                    <h3 class="font-display font-bold text-sm text-slate-900">4. Publisher &amp; Support Contact</h3>
+                    <p>
+                        Have feedback, a suggestion for student guides, or an update to share with our team? Reach out to <strong>KASHMIRI DEVELOPERS</strong>:
+                    </p>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-[11px]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-500 font-medium">Organization:</span>
+                            <span class="font-bold text-slate-900">KASHMIRI DEVELOPERS</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-500 font-medium">Email:</span>
+                            <a href="mailto:contact@kashmiridevelopers.in" class="font-bold text-sky-700 underline">contact@kashmiridevelopers.in</a>
+                        </div>
+                    </div>
+                </section>
+
+            </article>
+
+            <!-- Footer Navigation -->
+            <footer class="bg-white rounded-3xl p-4.5 border border-slate-200/85 shadow-2xs space-y-3.5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900">All App Pages</h3>
+                        <p class="text-[11px] text-slate-500">JKBOSE Results Documentation</p>
+                    </div>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" class="text-[11px] font-semibold text-slate-900 bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg flex items-center space-x-1">
+                        <i class="fa-solid fa-house text-[10px]"></i>
+                        <span>Home</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-[11px] font-medium">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-900 text-white font-semibold">
+                        <i class="fa-solid fa-circle-info text-sky-400 w-3.5 text-center"></i>
+                        <span>About Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-envelope text-slate-500 w-3.5 text-center"></i>
+                        <span>Contact Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-circle-exclamation text-slate-500 w-3.5 text-center"></i>
+                        <span>Disclaimer</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-shield-halved text-slate-500 w-3.5 text-center"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html" class="col-span-2 flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 active:bg-slate-100">
+                        <i class="fa-solid fa-file-contract text-slate-500 w-3.5 text-center"></i>
+                        <span>Terms &amp; Conditions</span>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+
+        <!-- Slide-Over App Drawer Menu -->
+        <div id="drawerOverlay" onclick="toggleDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-2xs z-50 hidden transition-opacity"></div>
+        <aside id="appDrawer" class="fixed top-0 right-0 h-full w-72 max-w-[82vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between">
+            <div>
+                <div class="p-5 bg-slate-900 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-base text-sky-400"></i>
+                        </div>
+                        <button onclick="toggleDrawer()" aria-label="Close Menu" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+                    <h2 class="font-display font-bold text-base">JKBOSE Results</h2>
+                    <p class="text-[11px] text-slate-400 mt-0.5">By KASHMIRI DEVELOPERS</p>
+                </div>
+
+                <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-190px)]">
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-house w-4 text-center text-slate-500"></i>
+                        <span>Home Screen</span>
+                    </a>
+
+                    <div class="my-2 border-t border-slate-100"></div>
+                    <p class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Legal &amp; Support Pages</p>
+
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/about.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-slate-100 text-slate-900 font-bold text-xs transition">
+                        <i class="fa-solid fa-circle-info w-4 text-center text-sky-600"></i>
+                        <span>About Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/contact.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-envelope w-4 text-center text-slate-500"></i>
+                        <span>Contact Us</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-circle-exclamation w-4 text-center text-slate-500"></i>
+                        <span>Disclaimer</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-shield-halved w-4 text-center text-slate-500"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                    <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 active:bg-slate-100 font-semibold text-xs transition">
+                        <i class="fa-solid fa-file-contract w-4 text-center text-slate-500"></i>
+                        <span>Terms &amp; Conditions</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-slate-100 bg-slate-50 text-center">
+                <p class="text-[10px] text-slate-500 font-medium">&copy; 2026 KASHMIRI DEVELOPERS</p>
+            </div>
+        </aside>
+
     </div>
 
-    <section class="section">
-      <h2>1. Who We Are</h2>
-      <p>
-        JKBOSE Results is an educational information platform
-        independently developed and maintained by
-        <strong>KASHMIRI DEVELOPERS</strong>.
-      </p>
-      <p>
-        The application is designed around the educational information
-        needs of students, particularly those looking for access to
-        Jammu and Kashmir Board examination results and related
-        publicly available resources.
-      </p>
-      <p>
-        Our aim is to provide a convenient digital access point
-        through which users can find relevant examination information
-        without unnecessary complexity.
-      </p>
-    </section>
+    <script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('appDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
 
-    <section class="section">
-      <h2>2. Our Purpose</h2>
-      <p>
-        Examination results are important academic information for
-        students. Finding the relevant result pages, notifications,
-        and published documents can sometimes involve visiting
-        multiple online resources.
-      </p>
-      <p>
-        JKBOSE Results aims to make this process more convenient
-        by bringing relevant educational result information and
-        available resources together in one accessible platform.
-      </p>
-      <p>
-        The application is intended to support access to information.
-        It does not replace official examination authorities or
-        their published records.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2>3. What the Application Provides</h2>
-      <p>
-        Depending on the availability of the relevant information
-        and external sources, JKBOSE Results may provide access to:
-      </p>
-
-      <div class="feature-grid">
-        <div class="feature">
-          <strong>Class 10th Results</strong>
-          <span>Access to available secondary examination result information.</span>
-        </div>
-
-        <div class="feature">
-          <strong>Class 11th Results</strong>
-          <span>Access to available higher secondary part-one result information.</span>
-        </div>
-
-        <div class="feature">
-          <strong>Class 12th Results</strong>
-          <span>Access to available higher secondary part-two result information.</span>
-        </div>
-
-        <div class="feature">
-          <strong>Educational Resources</strong>
-          <span>Links to relevant result notifications, documents, and published resources.</span>
-        </div>
-      </div>
-
-      <p style="margin-top:17px;">
-        The availability of particular results, documents, and
-        features depends on the publication and accessibility
-        of the corresponding source.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2>4. Information Sources</h2>
-      <p>
-        The application uses or provides access to publicly available
-        examination-related information and educational resources.
-        These may include official JKBOSE result pages, notifications,
-        publications, and Gazette documents.
-      </p>
-      <p>
-        The official website of the Jammu and Kashmir Board of
-        School Education is:
-      </p>
-      <p>
-        <a href="https://jkbose.jk.gov.in/" target="_blank" rel="noopener noreferrer">
-          https://jkbose.jk.gov.in/
-        </a>
-      </p>
-      <p>
-        Users are encouraged to verify important examination
-        information directly through the official source.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2>5. Independent Development and No Government Affiliation</h2>
-      <p>
-        JKBOSE Results is an independently developed application.
-        It is not created, operated, owned, sponsored, authorised,
-        or officially maintained by JKBOSE or any government
-        department.
-      </p>
-      <p>
-        The use of the term JKBOSE in the application name is
-        intended to identify the educational examination information
-        covered by the platform. It does not indicate official
-        ownership, government status, or institutional endorsement.
-      </p>
-      <p>
-        All official examination decisions, result declarations,
-        corrections, certificates, and academic records remain
-        under the responsibility of the relevant authority.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2>6. Accuracy and Official Verification</h2>
-      <p>
-        We aim to make relevant educational information accessible.
-        However, the application does not guarantee that every
-        displayed result, document, link, or notification will
-        always be accurate, complete, or immediately updated.
-      </p>
-      <p>
-        Information may change when official authorities publish
-        corrections or revised documents. External websites may
-        also experience technical problems or temporary downtime.
-      </p>
-      <p>
-        For academic, admission, employment, or other important
-        purposes, users should rely on the relevant official
-        records and instructions.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2>7. Advertising</h2>
-      <p>
-        The application may display advertisements through
-        Google AdMob and associated advertising services.
-      </p>
-      <p>
-        Advertisements help support the operation and maintenance
-        of the application. Third-party advertisements are
-        provided by their respective advertising providers.
-      </p>
-      <p>
-        The appearance of an advertisement does not necessarily
-        mean that KASHMIRI DEVELOPERS endorses the advertised
-        product or service.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2>8. Privacy and User Accounts</h2>
-      <p>
-        JKBOSE Results is designed to provide access to its
-        available educational information without requiring
-        users to create an account or register.
-      </p>
-      <p>
-        Certain integrated services, advertising technologies,
-        external websites, or technical infrastructure may
-        process information according to their respective
-        configurations and privacy policies.
-      </p>
-      <p>
-        For details about information handling and privacy,
-        please read our
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
-          Privacy Policy
-        </a>.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2>9. Our Developer</h2>
-      <p>
-        JKBOSE Results is developed by KASHMIRI DEVELOPERS,
-        an independent digital development company working
-        on websites, mobile applications, web applications,
-        and other IT-related digital services.
-      </p>
-
-      <div class="developer-card">
-        <div class="developer-name">KASHMIRI DEVELOPERS</div>
-        <p>
-          Independent digital development and technology services.
-        </p>
-
-        <div class="developer-details">
-          <p><strong>Website:</strong>
-            <a href="https://kashmiridevelopers.in/" target="_blank" rel="noopener noreferrer">
-              kashmiridevelopers.in
-            </a>
-          </p>
-          <p><strong>Email:</strong>
-            <a href="mailto:contact@kashmiridevelopers.in">
-              contact@kashmiridevelopers.in
-            </a>
-          </p>
-          <p><strong>Location:</strong> Srinagar, Jammu and Kashmir, India</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>10. Contact Us</h2>
-      <p>
-        For questions, suggestions, technical issues, or concerns
-        regarding the JKBOSE Results application, you can contact
-        the development team through the following email address:
-      </p>
-      <p>
-        <a href="mailto:contact@kashmiridevelopers.in">
-          contact@kashmiridevelopers.in
-        </a>
-      </p>
-      <p>
-        You may also visit the
-        <a href="https://kashmiridevelopers.in/" target="_blank" rel="noopener noreferrer">
-          KASHMIRI DEVELOPERS website
-        </a>
-        for additional information.
-      </p>
-    </section>
-
-    <footer class="about-footer">
-      <p>JKBOSE Results · An independent application by KASHMIRI DEVELOPERS</p>
-      <p>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/">
-          Home
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/privacy-policy.html">
-          Privacy Policy
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/disclaimer.html">
-          Disclaimer
-        </a>
-        <a href="https://developerdragonpanda.github.io/JKBOSE-Results/terms-and-conditions.html">
-          Terms &amp; Conditions
-        </a>
-      </p>
-    </footer>
-
-  </div>
-</main>
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
 </body>
 </html>
