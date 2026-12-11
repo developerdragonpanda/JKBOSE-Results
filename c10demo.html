@@ -955,8 +955,8 @@
     if (!studentsLoaded) {
       if (!studentsLoading) loadStudentData();
       errorMsg.textContent = studentsLoading
-        ? "Student records are loading. Please wait..."
-        : "Student records are not available yet. Please try again.";
+        ? "Student Result records are loading. Please wait..."
+        : "Student Result records are not available yet. Please try again.";
       return;
     }
 
@@ -989,7 +989,7 @@
       });
 
       if (!student) {
-        errorMsg.textContent = "No matching student found.";
+        errorMsg.textContent = "No student found.";
         captchaInput.value = "";
         generateCaptcha();
         return;
@@ -1008,7 +1008,7 @@
       });
 
       if (!matches.length) {
-        errorMsg.textContent = "No matching student found.";
+        errorMsg.textContent = "No student found.";
         captchaInput.value = "";
         generateCaptcha();
         return;
